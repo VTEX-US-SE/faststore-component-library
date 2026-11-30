@@ -28,26 +28,8 @@ yarn add @se-faststore/components @se-faststore/ui @se-faststore/resolvers
 yarn add -D @se-faststore/cli
 ```
 
-### Migrating a project from `@vtex-us-se` (GitHub Packages)
-
-Versions before the move were published as `@vtex-us-se/*` on GitHub Packages, which needed a
-token. To move an existing project:
-
-1. Delete the two `@vtex-us-se` / `npm.pkg.github.com` lines from `.npmrc` (and the file, if
-   nothing else is in it), and drop `GITHUB_TOKEN` from the build environment if nothing else
-   uses it.
-2. Swap the dependencies: `yarn remove @vtex-us-se/components @vtex-us-se/ui
-   @vtex-us-se/resolvers @vtex-us-se/cli`, then the `yarn add` lines above.
-3. Rewrite the scope everywhere else it appears — files `se-components add`/`add-resolver`
-   generated import `@vtex-us-se/resolvers/...`, and `discovery.config.js`'s `transpilePackages`
-   lists the package names:
-
-   ```bash
-   grep -rl "@vtex-us-se/" src discovery.config.js | xargs sed -i '' 's#@vtex-us-se/#@se-faststore/#g'
-   ```
-
-   (`sed -i` without the `''` on Linux.) Then `grep -rn "vtex-us-se" .  --exclude-dir=node_modules`
-   should return nothing.
+Already using the old `@vtex-us-se/*` packages from GitHub Packages? See
+[Migrating an existing project from `@vtex-us-se`](#migrating-an-existing-project-from-vtex-us-se).
 
 ## 4. Transpiling this library and `@faststore/core`
 
@@ -149,10 +131,124 @@ attachment). Without one, `assemblyOptions` resolves to `[]` and the component r
 
 ---
 
+## Migrating an existing project from `@vtex-us-se`
+
+Up to the versions below, the library was published as `@vtex-us-se/*` on GitHub Packages,
+which needed a `read:packages` token, an `.npmrc` and `GITHUB_TOKEN` in every build. It now
+lives on the public npm registry as `@se-faststore/*`. The `@vtex-us-se` packages get no more
+updates.
+
+| Old package (last version) | New package (first version) |
+|---|---|
+| `@vtex-us-se/components@0.11.0` | `@se-faststore/components@0.12.0` |
+| `@vtex-us-se/ui@0.11.0` | `@se-faststore/ui@0.12.0` |
+| `@vtex-us-se/resolvers@0.5.0` | `@se-faststore/resolvers@0.6.0` |
+| `@vtex-us-se/cli@8.1.0` | `@se-faststore/cli@9.0.0` |
+
+Between those pairs only the name changed, so if the project is already on the last
+`@vtex-us-se` versions the migration is purely mechanical. If it's on older ones, it also picks
+up every change in between: read the packages' `CHANGELOG.md` first.
+
+The steps below were run end to end on a project installed from GitHub Packages with Yarn 1
+(what `vtex-sites/starter.store` uses), with `GITHUB_TOKEN` **unset** from step 1 onward. Do
+it on a branch.
+
+### Step 1: remove the GitHub Packages config from `.npmrc`
+
+```bash
+sed -i '' '/@vtex-us-se:registry/d; /npm\.pkg\.github\.com/d' .npmrc
+[ -s .npmrc ] || rm .npmrc
+```
+
+(On Linux, `sed -i` without the `''`.) The second line deletes `.npmrc` if nothing else was in
+it. Do this **before** removing `GITHUB_TOKEN` from any environment: while `.npmrc` still
+references `${GITHUB_TOKEN}`, every `yarn install`/`yarn add` without that variable fails with
+`Failed to replace env in config: ${GITHUB_TOKEN}`, even for packages that have nothing to do
+with GitHub Packages.
+
+### Step 2: remove the old packages
+
+```bash
+grep -o '"@vtex-us-se/[a-z-]*"' package.json | tr -d '"' | sort -u | xargs yarn remove
+```
+
+This removes exactly the `@vtex-us-se/*` packages the project lists, whichever subset that is
+(listing one it doesn't have makes `yarn remove` fail). Use `xargs`, not
+`yarn remove $(...)`: zsh (the macOS default) doesn't split that into separate arguments, and
+yarn fails with `This module isn't specified in a package.json file`.
+
+### Step 3: install the new ones
+
+Add the `@se-faststore` version of each package step 2 removed. All of them:
+
+```bash
+yarn add @se-faststore/components@^0.12.0 @se-faststore/ui@^0.12.0 @se-faststore/resolvers@^0.6.0
+yarn add -D @se-faststore/cli@^9.0.0
+```
+
+No token needed. After this, `yarn.lock` has no `npm.pkg.github.com` entries left:
+`grep -c npm.pkg.github.com yarn.lock` prints `0`.
+
+### Step 4: rewrite the remaining imports
+
+The packages are gone from `package.json`, but the project still imports them by name in a
+few places:
+
+- files `se-components add-resolver` generated, `src/graphql/{vtex,thirdParty}/resolvers/*Resolver.ts`
+  (`import { create...Resolver } from '@vtex-us-se/resolvers/...'`)
+- `src/components/index.tsx`, for components `se-components add` registered as plain imports
+  (`SeBanner`, etc.)
+- `discovery.config.js`'s `experimental.transpilePackages`
+- any imports you wrote yourself
+
+```bash
+grep -rlI "@vtex-us-se/" . --exclude-dir=node_modules --exclude-dir=.git --exclude-dir=.next \
+  --exclude-dir=.faststore --exclude=yarn.lock --exclude=package-lock.json --exclude=package.json \
+  | xargs sed -i '' 's#@vtex-us-se/#@se-faststore/#g'
+```
+
+Components installed with source copy (`SeAssemblySet`, `SeProductListing`, `SeRequestToBuy`,
+the wave-2 B2B components, `SeAddToPurchaseList`) need nothing: the CLI already rewrote their
+imports to relative ones when it copied them, so their folders don't mention either scope. Don't
+re-run `se-components add` for them unless you want the newer source. The command never
+overwrites existing files, so to take a fresh copy delete the folder first and re-apply any
+local edits.
+
+### Step 5: clear build caches
+
+```bash
+rm -rf .faststore .next
+```
+
+`.faststore/` is FastStore's working copy of `src/`. If a stale one still has the old imports,
+it can produce `Cannot find module '@vtex-us-se/...'` errors after `src/` is already fixed.
+
+### Step 6: verify
+
+- [ ] `grep -rnI "vtex-us-se" . --exclude-dir=node_modules --exclude-dir=.git` returns nothing
+- [ ] `grep -c npm.pkg.github.com yarn.lock` prints `0`
+- [ ] `rm -rf node_modules && yarn install --frozen-lockfile` succeeds with `GITHUB_TOKEN` unset
+- [ ] `yarn dev` boots, and every section using this library renders. For source-copy
+      components, confirm their data still loads (e.g. `SeAssemblySet` shows its options on the
+      PDP).
+- [ ] `yarn build` completes
+
+### Step 7: clean up the environment
+
+Once the branch is merged and deployed:
+
+- Remove `GITHUB_TOKEN` from WebOps Settings and from any CI that builds the store, if nothing
+  else uses it.
+- Revoke the personal access token if it was created only for this library.
+
+---
+
 ## Troubleshooting
 
 | Error / symptom | Cause | Fix |
 |---|---|---|
+| `Failed to replace env in config: ${GITHUB_TOKEN}` on any `yarn install` / `yarn add` | `.npmrc` still has the old `//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}` line, and `GITHUB_TOKEN` isn't set in this environment (local shell, WebOps, CI). | Remove the `@vtex-us-se` lines from `.npmrc`, see [Migrating an existing project](#migrating-an-existing-project-from-vtex-us-se), step 1. Don't put the token back just to make the error go away: the packages no longer need it. |
+| `Cannot find module '@vtex-us-se/...'` at build or dev time, after migrating | A file still imports the old scope: usually a generated `*Resolver.ts`, `src/components/index.tsx`, or a stale `.faststore/` copy. | Run steps 4 and 5 of [Migrating an existing project](#migrating-an-existing-project-from-vtex-us-se). |
 | `vtex content generate-schema -o cms/faststore/schema.json -b vtex.faststore4` errors out | That invocation (no explicit input paths, `-b` branch flag) isn't valid for this command. | Pass the input directories explicitly instead: `vtex content generate-schema cms/faststore/components cms/faststore/pages -o cms/faststore/schema.json`. |
 | `GraphQLError: Syntax Error: Unexpected description, only GraphQL definitions support descriptions.` | A `"""..."""` doc block was placed directly over an `extend type`/`extend input` in a `.graphql` file — graphql-js only allows descriptions on definitions, not extensions. | Fixed in `@se-faststore/resolvers` ≥0.2.1. If you still hit this in a **custom** `.graphql` file of your own, move the description onto the field instead of the `extend type` line. |
 | `Undefined mixin. @include focus-ring;` (or similar Sass error inside `@faststore/ui`'s compiled styles) | Two copies of `@faststore/ui`/`@faststore/components` installed at different versions — one hoisted, one nested under `@faststore/core` — and Sass compiled across the mismatch. | Fixed in `@se-faststore/ui` ≥0.2.1 (moved to `peerDependencies`). On 0.2.0, add to your project's `package.json` and reinstall: `"resolutions": { "@faststore/ui": "<your @faststore/core version>", "@faststore/components": "<same>" }`. |
