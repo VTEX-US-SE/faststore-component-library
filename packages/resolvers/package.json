@@ -1,6 +1,6 @@
 {
   "name": "@se-faststore/resolvers",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Server-only GraphQL resolvers, typeDefs and client query strings for FastStore v4 operations, consumed via the FastStore GraphQL extension convention (src/graphql/<namespace>/{typeDefs,resolvers}).",
   "license": "MIT",
   "repository": {
