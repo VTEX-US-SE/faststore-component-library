@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState } from 'react'
-import { formatShopperAddress, useAddressSelector } from '@vtex-us-se/components/b2b'
+import { formatShopperAddress, useAddressSelector } from '@se-faststore/components/b2b'
 import styles from './SeAddressSelector.module.scss'
 
 export type SeAddressSelectorProps = {

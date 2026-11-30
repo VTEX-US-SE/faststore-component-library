@@ -1,6 +1,6 @@
 import { useId, type FormEvent } from 'react'
-import { useRequestToBuyForm } from '@vtex-us-se/components/b2b'
-import type { RequestToBuyField } from '@vtex-us-se/components/b2b'
+import { useRequestToBuyForm } from '@se-faststore/components/b2b'
+import type { RequestToBuyField } from '@se-faststore/components/b2b'
 import styles from './SeRequestToBuy.module.scss'
 
 export type SeRequestToBuyProps = {

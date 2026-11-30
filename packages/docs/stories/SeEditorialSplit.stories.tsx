@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeEditorialSplit } from '@vtex-us-se/ui'
-import type { SeEditorialSplitItem } from '@vtex-us-se/components'
+import { SeEditorialSplit } from '@se-faststore/ui'
+import type { SeEditorialSplitItem } from '@se-faststore/components'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const PLACEHOLDER_IMAGE = (bg: string) => `https://placehold.co/1200x1600/${bg}/fff`

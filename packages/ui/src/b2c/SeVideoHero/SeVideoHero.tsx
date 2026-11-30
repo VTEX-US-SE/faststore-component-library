@@ -1,13 +1,13 @@
 import type { CSSProperties } from 'react'
 import { Icon } from '@faststore/ui'
-import { seVideoHeroEmbedUrl, useSeVideoHeroPlayback } from '@vtex-us-se/components'
+import { seVideoHeroEmbedUrl, useSeVideoHeroPlayback } from '@se-faststore/components'
 import type {
   SeVideoHeroAspectRatio,
   SeVideoHeroCaptionPosition,
   SeVideoHeroLink,
   SeVideoHeroMobileAspectRatio,
   SeVideoHeroVideo,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeVideoHero.module.scss'
 
 export interface SeVideoHeroProps {

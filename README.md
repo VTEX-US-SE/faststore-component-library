@@ -1,7 +1,13 @@
 # faststore-component-library
 
 Internal library of reusable **FastStore v4** components for VTEX's Solutions Engineering
-team (`@vtex-us-se`).
+team (`@se-faststore`), published publicly on [npm](https://www.npmjs.com/org/se-faststore).
+
+> **No official support.** This library is maintained by VTEX's Solutions Engineering team for
+> demos and proofs of concept. It is not a VTEX product, is not covered by VTEX support or any
+> SLA, and can change or break between versions without notice. Use it at your own risk.
+
+Licensed under the [MIT License](LICENSE), copyright VTEX.
 
 > Rocketlane 1442908 — "SE Co-pilot — 90 Day Plan", phase P6 ("FS Component & App
 > Organization").
@@ -24,7 +30,7 @@ don't apply.
 
 ### `packages/ui` — styles and tokens
 
-Consumes `@vtex-us-se/components` and applies the visual layer. This is also where the
+Consumes `@se-faststore/components` and applies the visual layer. This is also where the
 **CMS schema colocated with the component** convention lives (see below), because a UI
 component and its CMS schema need to stay in sync, kept by the same person in the same change.
 
@@ -32,11 +38,11 @@ component and its CMS schema need to stay in sync, kept by the same person in th
 
 Both `components` and `ui` split their `src/` into `b2c/` and `b2b/` folders — a folder-level
 split, not separate packages (see [Current status](#current-status) for when that would change).
-Each segment gets its own **package entry point** (`@vtex-us-se/ui`, `@vtex-us-se/ui/b2c`,
-`@vtex-us-se/ui/b2b` — same for `components`), not just a source folder: the root entry point
-(`.`) re-exports only `b2c/`, so a B2C-only project importing `@vtex-us-se/ui` never pulls in
+Each segment gets its own **package entry point** (`@se-faststore/ui`, `@se-faststore/ui/b2c`,
+`@se-faststore/ui/b2b` — same for `components`), not just a source folder: the root entry point
+(`.`) re-exports only `b2c/`, so a B2C-only project importing `@se-faststore/ui` never pulls in
 B2B-only dependencies (e.g. `@faststore/core`, which several B2B components need and which is
-a large, Next.js-coupled package) — it has to explicitly import from `@vtex-us-se/ui/b2b` to get
+a large, Next.js-coupled package) — it has to explicitly import from `@se-faststore/ui/b2b` to get
 those. This is why the split lives in the package's entry points, not only its folder layout.
 
 ```
@@ -50,7 +56,7 @@ packages/ui/src/
 Server-only GraphQL resolvers, typeDefs, and client query strings — no React, no styles,
 organized by operation rather than by component (a component and the operations it needs
 aren't always 1:1). See [its README](packages/resolvers/README.md), especially the note on why
-a component whose logic touches this package can't just be `import`ed from `@vtex-us-se/ui` —
+a component whose logic touches this package can't just be `import`ed from `@se-faststore/ui` —
 it has to be added with the CLI instead, which copies its source with the operation text
 inlined so FastStore's own GraphQL codegen can see it.
 
@@ -88,8 +94,12 @@ plain npm import can never work for those.
 
 - **`.github/workflows/ci.yml`** — build+lint+test on every PR and push to `main`, required to
   pass before merging (branch protection on `main`).
-- **`.github/workflows/release.yml`** — Changesets-driven versioning and publishing to GitHub
-  Packages under the `@vtex-us-se` scope, on push to `main`.
+- **`.github/workflows/release.yml`** — Changesets-driven versioning and publishing to the
+  public npm registry (npmjs.com) under the `@se-faststore` org, on push to `main`. Authenticates
+  with the `NPM_TOKEN` repo secret (a granular npm access token with read-write on the
+  `@se-faststore` packages); the token expires, so rotate it before it does or the next release
+  fails at publish. Consumers need no token or `.npmrc`. Versions published before the move live
+  on GitHub Packages under the old `@vtex-us-se` scope and are no longer updated.
 - **Changesets** (`.changeset/`) handles independent semver per package. Every publishable
   change is declared with `pnpm changeset`; on push to `main`, `release.yml` versions and
   publishes directly in the same run (no intermediate "Version Packages" PR — the VTEX-US-SE
@@ -120,7 +130,7 @@ plain npm import can never work for those.
   copies diverge).
 - **B2B**: wave 2, the rest of the kit's 13 components — `SeRecentOrdersSpendOverview`,
   `SeDashboards`, `SeAddressSelector`, `SeProductGalleryB2B`, `SeCheckStockAndPricing` and
-  `SePurchaseLists` — with six new `@vtex-us-se/resolvers` operations (`recentOrdersSpendOverview`,
+  `SePurchaseLists` — with six new `@se-faststore/resolvers` operations (`recentOrdersSpendOverview`,
   `dashboards`, `shopperAddresses`, `b2bProductFields`, `skuAvailability`, `purchaseLists`).
   All source-copy. `add-resolver` now writes FastStore query fragments (`src/fragments/`), which is
   what lets `b2bProductFields` reach the native product gallery. Fixed along the way: the kit's
@@ -156,11 +166,11 @@ plain npm import can never work for those.
   gallery; installed by `se-components add`'s source copy, see `packages/cli/README.md`), `SeProductReviews` (presentation only) and `SeFooter`, presentational sections first built by the store-clone pipeline, `SeVideoHero` (background video hero from a file, Vimeo or YouTube link, with a pause button and reduced-motion poster), plus new options on existing components: `SeImageTiles` captions
   below the image (`captionPosition`, `columns`, `aspectRatio`, `maxWidth`) and `SeGridContent`
   `columns` / `variant: "caption-below"`, now themed only through standard `--fs-*` tokens.
-  `@vtex-us-se/components` pins `sanitize-html` below 2.17.2 so `next build` works (see
+  `@se-faststore/components` pins `sanitize-html` below 2.17.2 so `next build` works (see
   Troubleshooting in [`IMPLEMENTATION.md`](IMPLEMENTATION.md)).
 - Every component except `SeAssemblySet`, `SeProductListing`, `SeRequestToBuy`, the six
-  wave-2 B2B components and `SeAddToPurchaseList` is installable today as a plain import from `@vtex-us-se/ui` (B2C) or
-  `@vtex-us-se/ui/b2b` (B2B) on GitHub Packages. Those need `se-components add`'s source copy, plus
+  wave-2 B2B components and `SeAddToPurchaseList` is installable today as a plain import from `@se-faststore/ui` (B2C) or
+  `@se-faststore/ui/b2b` (B2B) from npm. Those need `se-components add`'s source copy, plus
   `add-resolver` for the ones with their own GraphQL — see above and each package README.
 - CLI copies real schemas end-to-end (`se-components add <ComponentName>`), searching one
   segment folder deep under `dist/` so it doesn't need to know segment names.

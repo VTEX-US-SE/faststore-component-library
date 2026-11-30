@@ -68,10 +68,10 @@ interface OperationMeta {
 
 export const addResolverCommand = new Command('add-resolver')
   .description(
-    'Copies a @vtex-us-se/resolvers operation (typeDef + client query) into the consuming project, ' +
+    'Copies a @se-faststore/resolvers operation (typeDef + client query) into the consuming project, ' +
       'and scaffolds (or safely merges into) the server resolver index and client query wrapper.',
   )
-  .argument('<operationName>', 'Name of the GraphQL operation to add (must exist in @vtex-us-se/resolvers)')
+  .argument('<operationName>', 'Name of the GraphQL operation to add (must exist in @se-faststore/resolvers)')
   .option('-t, --target-dir <path>', "Consuming project's src/graphql/ folder", 'src/graphql')
   .option('-c, --client-dir <path>', "Consuming project's client query folder", 'src/utils')
   .option('--fragments-dir <path>', "Consuming project's FastStore fragments folder", 'src/fragments')
@@ -115,26 +115,26 @@ function findAssetPath(
 }
 
 /**
- * Resolves the .graphql and .meta.json for <operationName> from whichever @vtex-us-se/resolvers
+ * Resolves the .graphql and .meta.json for <operationName> from whichever @se-faststore/resolvers
  * is installed in the CONSUMING project (resolved from cwd, not from this CLI's own node_modules),
  * plus the package's real export subpath for that operation (e.g. "b2c", from
- * `@vtex-us-se/resolvers/b2c`) — derived from where the operation actually lives under `dist/`,
+ * `@se-faststore/resolvers/b2c`) — derived from where the operation actually lives under `dist/`,
  * not from the consumer's own --namespace option. Those are unrelated: --namespace only controls
  * the folder structure this command writes into the CONSUMING project (e.g. `src/graphql/vtex/`
- * vs `src/graphql/thirdParty/`), while the package subpath is fixed by how @vtex-us-se/resolvers
+ * vs `src/graphql/thirdParty/`), while the package subpath is fixed by how @se-faststore/resolvers
  * itself is organized and packaged. Using --namespace for the import path was a real bug here
- * (e.g. `--namespace thirdParty` used to generate `from '@vtex-us-se/resolvers/thirdParty'`, a
+ * (e.g. `--namespace thirdParty` used to generate `from '@se-faststore/resolvers/thirdParty'`, a
  * subpath the package's `exports` map never declared) — this only trusts the package's own
  * layout.
  */
 function resolveOperationAssets(operationName: string): { graphqlPath: string; metaPath: string; packageSubpath: string } {
   let resolversPackageJsonPath: string
   try {
-    resolversPackageJsonPath = require.resolve('@vtex-us-se/resolvers/package.json', {
+    resolversPackageJsonPath = require.resolve('@se-faststore/resolvers/package.json', {
       paths: [process.cwd()],
     })
   } catch {
-    throw new Error('@vtex-us-se/resolvers is not installed in this project. Run `pnpm add @vtex-us-se/resolvers` first.')
+    throw new Error('@se-faststore/resolvers is not installed in this project. Run `pnpm add @se-faststore/resolvers` first.')
   }
 
   const distRoot = join(dirname(resolversPackageJsonPath), 'dist')
@@ -144,13 +144,13 @@ function resolveOperationAssets(operationName: string): { graphqlPath: string; m
   if (!graphql || !meta) {
     throw new Error(
       `No operation found for "${operationName}" under ${distRoot}. Check the operation name — it must match ` +
-        'the operation folder name under @vtex-us-se/resolvers/src exactly (case-sensitive).',
+        'the operation folder name under @se-faststore/resolvers/src exactly (case-sensitive).',
     )
   }
 
   if (!graphql.segment || graphql.segment !== meta.segment) {
     throw new Error(
-      `Could not determine @vtex-us-se/resolvers' export subpath for "${operationName}" ` +
+      `Could not determine @se-faststore/resolvers' export subpath for "${operationName}" ` +
         `(found its .graphql and .meta.json under inconsistent or top-level-only paths in ${distRoot}). ` +
         'This operation may be packaged incorrectly.',
     )
@@ -160,7 +160,7 @@ function resolveOperationAssets(operationName: string): { graphqlPath: string; m
 }
 
 /**
- * Requires `@vtex-us-se/resolvers/<packageSubpath>` from the CONSUMING project (from cwd) and
+ * Requires `@se-faststore/resolvers/<packageSubpath>` from the CONSUMING project (from cwd) and
  * returns one named export's runtime value, asserting it's a string. Used to embed a
  * query/mutation's actual text literally into a generated file, rather than importing the
  * constant: this project's own GraphQL codegen only registers `gql(\`...\`)` calls whose
@@ -168,13 +168,13 @@ function resolveOperationAssets(operationName: string): { graphqlPath: string; m
  * seen by it, no matter that the import itself resolves fine at runtime.
  */
 function resolveStringExport(packageSubpath: string, exportName: string): string {
-  const modulePath = require.resolve(`@vtex-us-se/resolvers/${packageSubpath}`, { paths: [process.cwd()] })
+  const modulePath = require.resolve(`@se-faststore/resolvers/${packageSubpath}`, { paths: [process.cwd()] })
   // eslint-disable-next-line @typescript-eslint/no-require-imports
   const mod = require(modulePath)
   const value = mod[exportName]
 
   if (typeof value !== 'string') {
-    throw new Error(`Expected @vtex-us-se/resolvers/${packageSubpath}'s "${exportName}" export to be a string, got ${typeof value}.`)
+    throw new Error(`Expected @se-faststore/resolvers/${packageSubpath}'s "${exportName}" export to be a string, got ${typeof value}.`)
   }
 
   return value
@@ -236,7 +236,7 @@ function buildConfigLines(meta: OperationMeta, vtexConfig: { storeId?: string; e
         )
       }
 
-      return `// ${name}: 'TODO', // ${optional ? 'optional' : 'required'} config param -- see @vtex-us-se/resolvers' source for what this does`
+      return `// ${name}: 'TODO', // ${optional ? 'optional' : 'required'} config param -- see @se-faststore/resolvers' source for what this does`
     })
     .filter((line): line is string => line !== undefined)
 
@@ -255,7 +255,7 @@ function buildResolverSnippet(
   vtexConfig: { storeId?: string; environment?: string },
 ): string {
   if (meta.resolverShape === 'map') {
-    return `import { ${meta.factoryExport} } from '@vtex-us-se/resolvers/${packageSubpath}'
+    return `import { ${meta.factoryExport} } from '@se-faststore/resolvers/${packageSubpath}'
 
 export default ${meta.factoryExport}(${buildConfigObject(meta, vtexConfig, '')})
 `
@@ -263,7 +263,7 @@ export default ${meta.factoryExport}(${buildConfigObject(meta, vtexConfig, '')})
 
   const resolverVarName = meta.operationType === 'Mutation' ? 'mutationResolver' : 'queryResolver'
 
-  return `import { ${meta.factoryExport} } from '@vtex-us-se/resolvers/${packageSubpath}'
+  return `import { ${meta.factoryExport} } from '@se-faststore/resolvers/${packageSubpath}'
 
 const ${resolverVarName} = {
   ${meta.operationType}: {
@@ -286,7 +286,7 @@ function buildSplitResolverSnippet(
 ): string {
   const keyLines = keys.map((key) => `  ${key}: ${operationName}.${key},`).join('\n')
 
-  return `import { ${meta.factoryExport} } from '@vtex-us-se/resolvers/${packageSubpath}'
+  return `import { ${meta.factoryExport} } from '@se-faststore/resolvers/${packageSubpath}'
 
 const ${operationName} = ${meta.factoryExport}(${buildConfigObject(meta, vtexConfig, '')})
 
@@ -305,10 +305,10 @@ function buildClientWrapperSnippet(
 
   return `import { gql } from '@faststore/core/api'
 
-// Embedded literally, not imported from @vtex-us-se/resolvers: this project's GraphQL codegen
+// Embedded literally, not imported from @se-faststore/resolvers: this project's GraphQL codegen
 // only registers a gql() call whose argument is literal template-string text inside its own
 // src/, so an imported constant is invisible to it even though the import itself resolves fine
-// at runtime. Re-run "se-components add-resolver ${operationName}" after a @vtex-us-se/resolvers
+// at runtime. Re-run "se-components add-resolver ${operationName}" after a @se-faststore/resolvers
 // upgrade that changes this operation -- it never overwrites an existing copy of this file.
 export const ${meta.clientConstantName} = gql(\`${queryText}\`)
 `
@@ -504,7 +504,7 @@ function addResolver(operationName: string, options: AddResolverOptions): void {
     // silencing its own runtime warnings (e.g. missing checkoutBaseUrl) since a placeholder
     // probe call isn't the moment to surface those.
     // eslint-disable-next-line @typescript-eslint/no-require-imports
-    const factoryModule = require(require.resolve(`@vtex-us-se/resolvers/${packageSubpath}`, { paths: [process.cwd()] }))
+    const factoryModule = require(require.resolve(`@se-faststore/resolvers/${packageSubpath}`, { paths: [process.cwd()] }))
     const originalWarn = console.warn
     console.warn = () => {}
     let probe: Record<string, unknown>

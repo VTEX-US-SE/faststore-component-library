@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeRecentOrdersSpendOverview } from '@vtex-us-se/ui/b2b'
+import { SeRecentOrdersSpendOverview } from '@se-faststore/ui/b2b'
 import { signedIn, signedOut } from './b2bSession'
 
 // Storybook mocks both queries with fixed fixtures. The component caches per shopper in

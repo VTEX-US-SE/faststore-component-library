@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeActionHubBulletinBoard } from '@vtex-us-se/ui/b2b'
+import { SeActionHubBulletinBoard } from '@se-faststore/ui/b2b'
 import { signedIn, signedOut } from './b2bSession'
 
 const meta: Meta<typeof SeActionHubBulletinBoard> = {

@@ -1,5 +1,5 @@
-import { useCardsCarouselLayout } from '@vtex-us-se/components'
-import type { CardsCarouselItem } from '@vtex-us-se/components'
+import { useCardsCarouselLayout } from '@se-faststore/components'
+import type { CardsCarouselItem } from '@se-faststore/components'
 import styles from './SeCardsCarousel.module.scss'
 
 export type SeCardsCarouselProps = {

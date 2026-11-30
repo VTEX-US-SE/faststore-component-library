@@ -1,6 +1,6 @@
 # Working in this repo
 
-Internal FastStore v4 component library (`@vtex-us-se/*`). See `README.md` for the
+Internal FastStore v4 component library (`@se-faststore/*`). See `README.md` for the
 architecture overview. This file is the process to follow when **adding or changing a
 component** — especially one with its own GraphQL — so the kind of bugs found integrating
 `SeAssemblySet` (five rounds of real-world failures across two integration attempts, plus a
@@ -69,11 +69,11 @@ it.
 ## Step 3 — Local checks before touching a real project
 
 ```bash
-pnpm --filter @vtex-us-se/resolvers build test   # validate-graphql.mjs parses every .graphql
-pnpm --filter @vtex-us-se/cli build lint
-pnpm --filter @vtex-us-se/components build lint
-pnpm --filter @vtex-us-se/ui build lint test      # test = validate-css-module-purity.mjs, see below
-pnpm --filter @vtex-us-se/docs build              # Storybook build, not just dev — catches Sass/dependency issues dev mode won't
+pnpm --filter @se-faststore/resolvers build test   # validate-graphql.mjs parses every .graphql
+pnpm --filter @se-faststore/cli build lint
+pnpm --filter @se-faststore/components build lint
+pnpm --filter @se-faststore/ui build lint test      # test = validate-css-module-purity.mjs, see below
+pnpm --filter @se-faststore/docs build              # Storybook build, not just dev — catches Sass/dependency issues dev mode won't
 ```
 
 A Storybook story rendering correctly proves the **UI and hook logic** work. It proves **nothing**
@@ -87,7 +87,7 @@ declared at the top level of its `.module.scss` — no local class anywhere in t
 compiled and rendered fine in Storybook (Vite doesn't enforce this) but broke immediately in the
 real project with `Syntax error: Selector "[data-fs-banner-carousel-arrows] button" is not pure
 (pure selectors must contain at least one local class or id)`, which is webpack's `css-loader`
-(what Next.js actually uses) rejecting it. `pnpm --filter @vtex-us-se/ui test` runs
+(what Next.js actually uses) rejecting it. `pnpm --filter @se-faststore/ui test` runs
 `validate-css-module-purity.mjs`, which compiles every `.module.scss` with the real Sass compiler
 and re-applies that exact rule — run it for any component whose styles use a `[data-fs-*]` or
 other attribute/tag-only selector, not just the ones with obvious global-looking selectors. If
@@ -101,10 +101,10 @@ This is the step that was skipped (or done but not trusted correctly) every time
 Set up a throwaway consumer project once:
 
 ```bash
-mkdir -p /tmp/fake-project/node_modules/@vtex-us-se
-ln -s "$(pwd)/packages/resolvers" /tmp/fake-project/node_modules/@vtex-us-se/resolvers
-ln -s "$(pwd)/packages/ui" /tmp/fake-project/node_modules/@vtex-us-se/ui
-ln -s "$(pwd)/packages/components" /tmp/fake-project/node_modules/@vtex-us-se/components
+mkdir -p /tmp/fake-project/node_modules/@se-faststore
+ln -s "$(pwd)/packages/resolvers" /tmp/fake-project/node_modules/@se-faststore/resolvers
+ln -s "$(pwd)/packages/ui" /tmp/fake-project/node_modules/@se-faststore/ui
+ln -s "$(pwd)/packages/components" /tmp/fake-project/node_modules/@se-faststore/components
 cd /tmp/fake-project
 printf 'module.exports = {"api":{"storeId":"testaccount","environment":"vtexcommercestable"}}' > discovery.config.js
 ```
@@ -128,7 +128,7 @@ the printed summary line:**
       invocation (no real tsconfig, no `.scss`/React types installed at that path — e.g.
       "Cannot find module 'react'" or "'.module.scss'" are expected noise in this harness, not
       bugs).
-- [ ] `grep -rn "@vtex-us-se" <copied component dir>` returns **nothing**, for a copy-mode
+- [ ] `grep -rn "@se-faststore" <copied component dir>` returns **nothing**, for a copy-mode
       component. Any hit means an import didn't get rewritten.
 - [ ] Every `gql(...)` call in a copied/generated file has **literal template-string text**,
       not a bare identifier. Grep for `gql([A-Z_]` (a bare uppercase constant) — it should
@@ -182,7 +182,7 @@ Pick the semver level per package honestly: a CLI behavior change that's backwar
 (new scaffolding capability) is `minor`, not `patch`; a pure bugfix is `patch`. Don't force
 everything to the same number just because they're landing together.
 
-`@vtex-us-se/cli` peer-depends on `ui`/`resolvers` with floor ranges (`workspace:>=x.y.z`), and
+`@se-faststore/cli` peer-depends on `ui`/`resolvers` with floor ranges (`workspace:>=x.y.z`), and
 `.changeset/config.json` sets `onlyUpdatePeerDependentsWhenOutOfRange`. Keep both: with
 `workspace:*` (published as an exact version) changesets bumped `cli` to a new **major** on every
 `ui`/`resolvers` release (5.0.0 → 8.0.0 in one day, none of them breaking). The CLI only resolves

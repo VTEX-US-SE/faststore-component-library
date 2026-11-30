@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeMegaMenu } from '@vtex-us-se/ui'
-import type { MegaMenuItem } from '@vtex-us-se/components'
+import { SeMegaMenu } from '@se-faststore/ui'
+import type { MegaMenuItem } from '@se-faststore/components'
 
 // Storybook-only mock data — not real VTEX catalog categories.
 const MENU_ITEMS: MegaMenuItem[] = [

@@ -1,5 +1,5 @@
-import { expandTokens, groupTotal } from '@vtex-us-se/components'
-import type { AssemblyGroup, QuantityChangeHandler } from '@vtex-us-se/components'
+import { expandTokens, groupTotal } from '@se-faststore/components'
+import type { AssemblyGroup, QuantityChangeHandler } from '@se-faststore/components'
 import { SeAssemblySetItemCard } from './SeAssemblySetItemCard'
 import styles from './SeAssemblySet.module.scss'
 

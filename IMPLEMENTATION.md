@@ -9,8 +9,6 @@ architecture; this file covers the setup flow and known failure modes.
 
 - A VTEX account with a product catalog
 - Node 18+, Yarn (the official `vtex-sites/starter.store` template uses Yarn)
-- A GitHub Personal Access Token with `read:packages`, authorized for SSO on `VTEX-US-SE` if
-  the org requires it
 
 ## 2. Create the project
 
@@ -21,31 +19,46 @@ yarn
 yarn dev   # confirm it boots before changing anything
 ```
 
-## 3. Registry access
+## 3. Install
 
-`.npmrc` at the project root:
-
-```
-@vtex-us-se:registry=https://npm.pkg.github.com
-//npm.pkg.github.com/:_authToken=${GITHUB_TOKEN}
-```
+The packages are public on npm: no token, no `.npmrc`, nothing to configure in WebOps.
 
 ```bash
-export GITHUB_TOKEN=ghp_your_real_token   # in ~/.zshrc if you're on zsh (macOS default), not ~/.bashrc
-yarn add @vtex-us-se/components @vtex-us-se/ui @vtex-us-se/resolvers
-yarn add -D @vtex-us-se/cli
+yarn add @se-faststore/components @se-faststore/ui @se-faststore/resolvers
+yarn add -D @se-faststore/cli
 ```
+
+### Migrating a project from `@vtex-us-se` (GitHub Packages)
+
+Versions before the move were published as `@vtex-us-se/*` on GitHub Packages, which needed a
+token. To move an existing project:
+
+1. Delete the two `@vtex-us-se` / `npm.pkg.github.com` lines from `.npmrc` (and the file, if
+   nothing else is in it), and drop `GITHUB_TOKEN` from the build environment if nothing else
+   uses it.
+2. Swap the dependencies: `yarn remove @vtex-us-se/components @vtex-us-se/ui
+   @vtex-us-se/resolvers @vtex-us-se/cli`, then the `yarn add` lines above.
+3. Rewrite the scope everywhere else it appears — files `se-components add`/`add-resolver`
+   generated import `@vtex-us-se/resolvers/...`, and `discovery.config.js`'s `transpilePackages`
+   lists the package names:
+
+   ```bash
+   grep -rl "@vtex-us-se/" src discovery.config.js | xargs sed -i '' 's#@vtex-us-se/#@se-faststore/#g'
+   ```
+
+   (`sed -i` without the `''` on Linux.) Then `grep -rn "vtex-us-se" .  --exclude-dir=node_modules`
+   should return nothing.
 
 ## 4. Transpiling this library and `@faststore/core`
 
-Both `@vtex-us-se/components`/`@vtex-us-se/ui` and `@faststore/core` ship code Next.js's
+Both `@se-faststore/components`/`@se-faststore/ui` and `@faststore/core` ship code Next.js's
 bundler doesn't transpile by default for packages under `node_modules` (`@faststore/core`
 ships raw, uncompiled TypeScript for its `/api` and `/experimental` subpaths in particular).
 Add to `discovery.config.js`:
 
 ```js
 experimental: {
-  transpilePackages: ['@faststore/core', '@vtex-us-se/components', '@vtex-us-se/ui'],
+  transpilePackages: ['@faststore/core', '@se-faststore/components', '@se-faststore/ui'],
 }
 ```
 
@@ -64,7 +77,7 @@ duplicate (check your lockfile) before assuming anything else is wrong.
 ## 5. Simple component first: `SeBanner`
 
 ```tsx
-import { SeBanner } from '@vtex-us-se/ui'
+import { SeBanner } from '@se-faststore/ui'
 ```
 
 Use it anywhere, confirm it renders, before moving on — this has no GraphQL dependency, so it
@@ -79,7 +92,7 @@ npx se-components add SeAssemblySet
 This copies the CMS schema **and** the component's full source (with its GraphQL operations
 inlined) into `src/components/sections/SeAssemblySet/` — see
 [`packages/resolvers/README.md`](packages/resolvers/README.md) for why a plain
-`import { SeAssemblySet } from '@vtex-us-se/ui'` doesn't work for this component. It also
+`import { SeAssemblySet } from '@se-faststore/ui'` doesn't work for this component. It also
 creates/updates `src/components/index.tsx`, registering the **local copy**:
 
 ```tsx
@@ -141,17 +154,17 @@ attachment). Without one, `assemblyOptions` resolves to `[]` and the component r
 | Error / symptom | Cause | Fix |
 |---|---|---|
 | `vtex content generate-schema -o cms/faststore/schema.json -b vtex.faststore4` errors out | That invocation (no explicit input paths, `-b` branch flag) isn't valid for this command. | Pass the input directories explicitly instead: `vtex content generate-schema cms/faststore/components cms/faststore/pages -o cms/faststore/schema.json`. |
-| `GraphQLError: Syntax Error: Unexpected description, only GraphQL definitions support descriptions.` | A `"""..."""` doc block was placed directly over an `extend type`/`extend input` in a `.graphql` file — graphql-js only allows descriptions on definitions, not extensions. | Fixed in `@vtex-us-se/resolvers` ≥0.2.1. If you still hit this in a **custom** `.graphql` file of your own, move the description onto the field instead of the `extend type` line. |
-| `Undefined mixin. @include focus-ring;` (or similar Sass error inside `@faststore/ui`'s compiled styles) | Two copies of `@faststore/ui`/`@faststore/components` installed at different versions — one hoisted, one nested under `@faststore/core` — and Sass compiled across the mismatch. | Fixed in `@vtex-us-se/ui` ≥0.2.1 (moved to `peerDependencies`). On 0.2.0, add to your project's `package.json` and reinstall: `"resolutions": { "@faststore/ui": "<your @faststore/core version>", "@faststore/components": "<same>" }`. |
-| `Cannot find module '@vtex-us-se/resolvers/thirdParty'` (or any subpath the package doesn't export) | `add-resolver` used to conflate `--namespace` (your project's folder) with the package's own npm export subpath. | Fixed in `@vtex-us-se/cli` ≥2.1.0 — the subpath is now derived from the installed package, independent of `--namespace`. Upgrade the CLI. |
+| `GraphQLError: Syntax Error: Unexpected description, only GraphQL definitions support descriptions.` | A `"""..."""` doc block was placed directly over an `extend type`/`extend input` in a `.graphql` file — graphql-js only allows descriptions on definitions, not extensions. | Fixed in `@se-faststore/resolvers` ≥0.2.1. If you still hit this in a **custom** `.graphql` file of your own, move the description onto the field instead of the `extend type` line. |
+| `Undefined mixin. @include focus-ring;` (or similar Sass error inside `@faststore/ui`'s compiled styles) | Two copies of `@faststore/ui`/`@faststore/components` installed at different versions — one hoisted, one nested under `@faststore/core` — and Sass compiled across the mismatch. | Fixed in `@se-faststore/ui` ≥0.2.1 (moved to `peerDependencies`). On 0.2.0, add to your project's `package.json` and reinstall: `"resolutions": { "@faststore/ui": "<your @faststore/core version>", "@faststore/components": "<same>" }`. |
+| `Cannot find module '@se-faststore/resolvers/thirdParty'` (or any subpath the package doesn't export) | `add-resolver` used to conflate `--namespace` (your project's folder) with the package's own npm export subpath. | Fixed in `@se-faststore/cli` ≥2.1.0 — the subpath is now derived from the installed package, independent of `--namespace`. Upgrade the CLI. |
 | `src/graphql/thirdParty/resolvers/index.ts` (or `src/components/index.ts`) contains invalid/placeholder content, or is empty | These aggregator files used to be left entirely to hand-write. | Fixed — both `add` and `add-resolver` now scaffold them when missing, and safely merge into simple existing shapes. Delete the broken file and re-run the command. |
-| `SeAssemblySet not found. Add a new component for this section or remove it from the CMS` | Registered from the wrong package (`@vtex-us-se/components/b2c` instead of `@vtex-us-se/ui`) — `components` only exports the hook/utils, not the rendered component. | Re-run `se-components add SeAssemblySet` — it registers the correct local copy automatically. |
+| `SeAssemblySet not found. Add a new component for this section or remove it from the CMS` | Registered from the wrong package (`@se-faststore/components/b2c` instead of `@se-faststore/ui`) — `components` only exports the hook/utils, not the rendered component. | Re-run `se-components add SeAssemblySet` — it registers the correct local copy automatically. |
 | Section registered in the CMS, but nothing renders on the PDP, no error at all | Either (a) `src/components/index.tsx` got shadowed by `@faststore/core`'s own `src/customizations/src/components/index.tsx` stub because your file was named `index.ts` (webpack resolves `.tsx` first — an `.ts` file with the same base name is silently never used), or (b) the component was `import`ed from the npm package instead of added via the CLI, so its GraphQL never registers with codegen. | (a) Confirm the file is `src/components/index.tsx`, not `.ts`. (b) Use `se-components add SeAssemblySet`, not a plain import — see the Troubleshooting entry above and `packages/resolvers/README.md`. |
-| Component renders its skeleton/empty state forever, `groups` always `[]`, no network error visible | The GraphQL query/mutation was never registered by this project's own codegen — usually because it was imported as a constant (`gql(SOME_IMPORTED_CONST)`) rather than inlined as literal text. | Use `se-components add`'s source-copy mode (automatic for `SeAssemblySet`) — never hand-import the hook from `@vtex-us-se/components`. If you wrote your own component against `add-resolver`'s generated client wrapper, confirm that file has the literal query text, not an import (CLI ≥2.1.0 generates it inlined already). |
-| `next build` fails with `ESM packages (htmlparser2) need to be imported` (via `SeBanner`'s `useSanitizedHtml`) | `sanitize-html` ≥2.17.6 depends on `htmlparser2` 12, which is ESM-only; webpack can't `require()` it. `@vtex-us-se/components` ≤0.5.0 allowed `sanitize-html@^2.13.0`, which now resolves to those versions. | Fixed in the next `@vtex-us-se/components` release (pinned to `>=2.13.0 <2.17.2`, which uses the CommonJS `htmlparser2` 8). On ≤0.5.0, add `"resolutions": { "sanitize-html": "2.17.1" }` to your project's `package.json` and reinstall. |
-| `TypeError: Cannot destructure property 'context' of '(0 , i.useContext)(...)' as it is null` from a library component (e.g. `useSeProductListingTitle`), or a native section wrapped by one rendering nothing | The component's code runs from `node_modules`, where `@faststore/core` resolves to `node_modules/@faststore/core` — a second copy whose `PageProvider` context the app never provides. Only files in the project's own `src/` get the running app's `@faststore/core` (`.faststore/tsconfig.json` `paths`). | Install it with `se-components add <Component>`, which copies components marked `@se-components source-copy: core-runtime` (like `SeProductListing`) into `src/components/sections/`. Never import such a component from `@vtex-us-se/ui` directly. |
+| Component renders its skeleton/empty state forever, `groups` always `[]`, no network error visible | The GraphQL query/mutation was never registered by this project's own codegen — usually because it was imported as a constant (`gql(SOME_IMPORTED_CONST)`) rather than inlined as literal text. | Use `se-components add`'s source-copy mode (automatic for `SeAssemblySet`) — never hand-import the hook from `@se-faststore/components`. If you wrote your own component against `add-resolver`'s generated client wrapper, confirm that file has the literal query text, not an import (CLI ≥2.1.0 generates it inlined already). |
+| `next build` fails with `ESM packages (htmlparser2) need to be imported` (via `SeBanner`'s `useSanitizedHtml`) | `sanitize-html` ≥2.17.6 depends on `htmlparser2` 12, which is ESM-only; webpack can't `require()` it. `@se-faststore/components` ≤0.5.0 allowed `sanitize-html@^2.13.0`, which now resolves to those versions. | Fixed in the next `@se-faststore/components` release (pinned to `>=2.13.0 <2.17.2`, which uses the CommonJS `htmlparser2` 8). On ≤0.5.0, add `"resolutions": { "sanitize-html": "2.17.1" }` to your project's `package.json` and reinstall. |
+| `TypeError: Cannot destructure property 'context' of '(0 , i.useContext)(...)' as it is null` from a library component (e.g. `useSeProductListingTitle`), or a native section wrapped by one rendering nothing | The component's code runs from `node_modules`, where `@faststore/core` resolves to `node_modules/@faststore/core` — a second copy whose `PageProvider` context the app never provides. Only files in the project's own `src/` get the running app's `@faststore/core` (`.faststore/tsconfig.json` `paths`). | Install it with `se-components add <Component>`, which copies components marked `@se-components source-copy: core-runtime` (like `SeProductListing`) into `src/components/sections/`. Never import such a component from `@se-faststore/ui` directly. |
 | `Module parse failed: Unexpected token` pointing into `node_modules/@faststore/core` or this library | Missing `transpilePackages` config — see [step 4](#4-transpiling-this-library-and-faststorecore). | Add the `transpilePackages` entry to `discovery.config.js`. |
-| `Syntax error: Selector "..." is not pure (pure selectors must contain at least one local class or id)` pointing into a `@vtex-us-se/ui` component's `.module.scss` | The selector (usually a `[data-fs-*]` attribute hook) was declared with no local class anywhere in its chain — webpack's `css-loader`, which Next.js uses for CSS Modules, rejects that. Storybook's Vite build doesn't enforce this rule, so the component can look completely fine in this repo and still fail here. | Fixed in `@vtex-us-se/ui` ≥0.3.1 for `SeBannerCarousel`. If you hit it in a newer/custom component, upgrade `@vtex-us-se/ui`, or nest the offending selector inside the component's own local class block (see `SeBanner`'s `[data-fs-*]` selectors for the pattern) rather than leaving it as a top-level attribute selector. |
+| `Syntax error: Selector "..." is not pure (pure selectors must contain at least one local class or id)` pointing into a `@se-faststore/ui` component's `.module.scss` | The selector (usually a `[data-fs-*]` attribute hook) was declared with no local class anywhere in its chain — webpack's `css-loader`, which Next.js uses for CSS Modules, rejects that. Storybook's Vite build doesn't enforce this rule, so the component can look completely fine in this repo and still fail here. | Fixed in `@se-faststore/ui` ≥0.3.1 for `SeBannerCarousel`. If you hit it in a newer/custom component, upgrade `@se-faststore/ui`, or nest the offending selector inside the component's own local class block (see `SeBanner`'s `[data-fs-*]` selectors for the pattern) rather than leaving it as a top-level attribute selector. |
 | Codegen fails with `Not all operations have an unique name: SeAddComposedSet` (or any `Se…` operation) and generates nothing | The same operation is defined twice under `src/` with different text — usually `add-resolver`'s `src/utils/<op>.ts` wrapper next to a copied component's hook, after an upgrade re-copied one but not the other. Two byte-identical copies pass, which is why this only appears later. | Delete the `src/utils/` wrapper if nothing but the copied component uses it (CLI ≥6.0 no longer creates it when the operation is already defined, and `add` warns about existing duplicates). |
 | `Cannot return null for non-nullable field Mutation.seAddComposedSet` (or another custom field) right after adding a second operation | `src/graphql/thirdParty/resolvers/index.ts` combined the operations with `{ ...a, ...b }`: both define `Mutation`, so the spread kept only the last one's fields. | CLI ≥6.0 writes a per-type merge and rewrites the old spread shape on the next `add-resolver`. By hand: merge each type's fields (`Mutation: { ...a.Mutation, ...b.Mutation }`), never the maps themselves. |
 | A custom operation's typeDef/resolver sits under `src/graphql/b2c/` and the field is missing from the schema | `add-resolver` used to default `--namespace` to `b2c`, a folder FastStore never loads. | Move both into `src/graphql/thirdParty/` (CLI ≥6.0 defaults there, or to the operation's own `meta.json` namespace). |

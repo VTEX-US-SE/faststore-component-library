@@ -5,7 +5,7 @@ import {
   useDashboardsSession,
   useDashboardSummary,
   useLowStockItems,
-} from '@vtex-us-se/components/b2b'
+} from '@se-faststore/components/b2b'
 import styles from './SeDashboards.module.scss'
 
 export type SeDashboardsProps = {

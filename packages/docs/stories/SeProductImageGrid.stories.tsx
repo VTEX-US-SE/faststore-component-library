@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeProductImageGrid } from '@vtex-us-se/ui'
-import type { SeProductImageGridItem } from '@vtex-us-se/components'
+import { SeProductImageGrid } from '@se-faststore/ui'
+import type { SeProductImageGridItem } from '@se-faststore/components'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const items: SeProductImageGridItem[] = Array.from({ length: 12 }, (_, index) => ({

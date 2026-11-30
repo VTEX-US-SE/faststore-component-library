@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { gql } from '@faststore/core/api'
 import { useBuyButton_unstable, useLazyQuery_unstable, useSession_unstable } from '@faststore/core/experimental'
-import { SE_SKU_AVAILABILITY_QUERY, SE_SKU_SEARCH_QUERY } from '@vtex-us-se/resolvers/b2b'
+import { SE_SKU_AVAILABILITY_QUERY, SE_SKU_SEARCH_QUERY } from '@se-faststore/resolvers/b2b'
 import {
   findSkuByRefId,
   formatStockMoney,

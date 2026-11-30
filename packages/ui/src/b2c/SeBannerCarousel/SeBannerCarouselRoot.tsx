@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 import type { HTMLAttributes, Ref } from 'react'
-import { CarouselContext } from '@vtex-us-se/components'
-import type { CarouselContextValue } from '@vtex-us-se/components'
+import { CarouselContext } from '@se-faststore/components'
+import type { CarouselContextValue } from '@se-faststore/components'
 
 export interface SeBannerCarouselRootProps extends HTMLAttributes<HTMLDivElement> {
   testId?: string

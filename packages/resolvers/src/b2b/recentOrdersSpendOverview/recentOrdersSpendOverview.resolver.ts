@@ -41,7 +41,7 @@ interface OmsOrderListItem {
 const DEFAULT_LIMIT = 5
 const MAX_LIMIT = 15
 
-const LOG_PREFIX = '[@vtex-us-se/resolvers] recentOrdersSpendOverview:'
+const LOG_PREFIX = '[@se-faststore/resolvers] recentOrdersSpendOverview:'
 
 /**
  * Factory (config instead of importing the consuming project's discovery.config.js -- see

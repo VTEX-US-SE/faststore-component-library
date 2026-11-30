@@ -1,5 +1,5 @@
-import { useB2bSession } from '@vtex-us-se/components/b2b'
-import type { ActionHub, BulletinBoard } from '@vtex-us-se/components/b2b'
+import { useB2bSession } from '@se-faststore/components/b2b'
+import type { ActionHub, BulletinBoard } from '@se-faststore/components/b2b'
 import styles from './SeActionHubBulletinBoard.module.scss'
 
 export type SeActionHubBulletinBoardProps = {

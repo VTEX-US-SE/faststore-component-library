@@ -63,7 +63,7 @@ const EMAIL_PATTERN = /^[^\s@"]+@[^\s@"]+\.[^\s@"]+$/
 const VISIBILITIES: SePurchaseListVisibility[] = ['private', 'organization']
 const FIELDS = 'id,name,visibility,items,ownerEmail,organizationEmail'
 
-const LOG_PREFIX = '[@vtex-us-se/resolvers] purchaseLists:'
+const LOG_PREFIX = '[@se-faststore/resolvers] purchaseLists:'
 
 const failure = (error: SePurchaseListError): SePurchaseListResult => ({ ok: false, error, list: null })
 

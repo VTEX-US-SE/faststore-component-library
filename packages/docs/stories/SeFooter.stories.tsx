@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeFooter } from '@vtex-us-se/ui'
-import type { SeFooterColumn } from '@vtex-us-se/components'
+import { SeFooter } from '@se-faststore/ui'
+import type { SeFooterColumn } from '@se-faststore/components'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const footerLinks: SeFooterColumn[] = [

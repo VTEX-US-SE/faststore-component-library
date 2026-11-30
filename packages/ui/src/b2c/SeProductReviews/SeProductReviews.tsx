@@ -1,10 +1,10 @@
 import { useId, useState } from 'react'
-import { useSeProductReviews } from '@vtex-us-se/components'
+import { useSeProductReviews } from '@se-faststore/components'
 import type {
   SeProductReview,
   SeProductReviewsFilterOption,
   SeProductReviewsSortOption,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeProductReviews.module.scss'
 
 export interface SeProductReviewsProps {

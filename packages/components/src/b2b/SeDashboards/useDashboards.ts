@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gql } from '@faststore/core/api'
 import { useLazyQuery_unstable, useSession_unstable } from '@faststore/core/experimental'
-import { SE_DASHBOARD_SUMMARY_QUERY, SE_LOW_STOCK_ITEMS_QUERY } from '@vtex-us-se/resolvers/b2b'
+import { SE_DASHBOARD_SUMMARY_QUERY, SE_LOW_STOCK_ITEMS_QUERY } from '@se-faststore/resolvers/b2b'
 
 const DASHBOARD_SUMMARY_QUERY = gql(SE_DASHBOARD_SUMMARY_QUERY)
 const LOW_STOCK_ITEMS_QUERY = gql(SE_LOW_STOCK_ITEMS_QUERY)

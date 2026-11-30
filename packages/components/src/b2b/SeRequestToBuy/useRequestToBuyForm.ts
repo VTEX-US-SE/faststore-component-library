@@ -1,7 +1,7 @@
 import { useCallback, useState } from 'react'
 import { gql } from '@faststore/core/api'
 import { useLazyQuery_unstable } from '@faststore/core/experimental'
-import { SE_SUBMIT_ORGANIZATION_REQUEST_MUTATION } from '@vtex-us-se/resolvers/b2b'
+import { SE_SUBMIT_ORGANIZATION_REQUEST_MUTATION } from '@se-faststore/resolvers/b2b'
 
 const SUBMIT_ORGANIZATION_REQUEST_MUTATION = gql(SE_SUBMIT_ORGANIZATION_REQUEST_MUTATION)
 

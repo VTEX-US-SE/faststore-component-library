@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 import type { CSSProperties, HTMLAttributes, ReactNode } from 'react'
 import { LinkButton, Icon } from '@faststore/ui'
-import { useBannerContext, useSanitizedHtml } from '@vtex-us-se/components'
+import { useBannerContext, useSanitizedHtml } from '@se-faststore/components'
 
 const ALLOWED_TAGS = ['p', 'span', 'a', 'div', 'br']
 const ALLOWED_ATTRS = {

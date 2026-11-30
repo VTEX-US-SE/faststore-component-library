@@ -1,7 +1,14 @@
 {
-  "name": "@vtex-us-se/resolvers",
+  "name": "@se-faststore/resolvers",
   "version": "0.5.0",
   "description": "Server-only GraphQL resolvers, typeDefs and client query strings for FastStore v4 operations, consumed via the FastStore GraphQL extension convention (src/graphql/<namespace>/{typeDefs,resolvers}).",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VTEX-US-SE/faststore-component-library.git",
+    "directory": "packages/resolvers"
+  },
+  "homepage": "https://github.com/VTEX-US-SE/faststore-component-library/tree/main/packages/resolvers#readme",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -38,14 +45,13 @@
     "test": "node scripts/validate-graphql.mjs"
   },
   "devDependencies": {
-    "@vtex-us-se/config": "workspace:*",
+    "@se-faststore/config": "workspace:*",
     "@types/node": "^22.7.0",
     "typescript": "^5.6.0",
     "copyfiles": "^2.4.1",
     "graphql": "^16.11.0"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public"
   }
 }

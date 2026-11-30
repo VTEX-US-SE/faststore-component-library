@@ -11,7 +11,7 @@ import {
   SE_PURCHASE_LIST_SET_ITEM_QUANTITY_MUTATION,
   SE_PURCHASE_LIST_SET_VISIBILITY_MUTATION,
   SE_PURCHASE_LISTS_QUERY,
-} from '@vtex-us-se/resolvers/b2b'
+} from '@se-faststore/resolvers/b2b'
 import {
   formatPurchaseListMoney,
   matchPurchaseListSkus,

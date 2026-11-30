@@ -1,4 +1,4 @@
-import { usePdpPurchaseListProducts, type AddToPurchaseListProduct } from '@vtex-us-se/components/b2b'
+import { usePdpPurchaseListProducts, type AddToPurchaseListProduct } from '@se-faststore/components/b2b'
 import { SeAddToPurchaseListButton, type SeAddToPurchaseListLabels } from './SeAddToPurchaseListButton'
 import styles from './SeAddToPurchaseList.module.scss'
 

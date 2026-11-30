@@ -1,7 +1,14 @@
 {
-  "name": "@vtex-us-se/cli",
+  "name": "@se-faststore/cli",
   "version": "8.1.0",
-  "description": "Internal CLI: `se-components add <ComponentName>` copies a @vtex-us-se/ui component's .schema.jsonc into cms/faststore/, and `se-components add-resolver <operationName>` copies a @vtex-us-se/resolvers GraphQL operation (typeDef + client query) into the FastStore project that consumes it.",
+  "description": "Internal CLI: `se-components add <ComponentName>` copies a @se-faststore/ui component's .schema.jsonc into cms/faststore/, and `se-components add-resolver <operationName>` copies a @se-faststore/resolvers GraphQL operation (typeDef + client query) into the FastStore project that consumes it.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VTEX-US-SE/faststore-component-library.git",
+    "directory": "packages/cli"
+  },
+  "homepage": "https://github.com/VTEX-US-SE/faststore-component-library/tree/main/packages/cli#readme",
   "bin": {
     "se-components": "./bin/se-components.js"
   },
@@ -20,26 +27,25 @@
     "commander": "^12.1.0"
   },
   "peerDependencies": {
-    "@vtex-us-se/ui": "workspace:>=0.8.0",
-    "@vtex-us-se/resolvers": "workspace:>=0.4.0"
+    "@se-faststore/ui": "workspace:>=0.8.0",
+    "@se-faststore/resolvers": "workspace:>=0.4.0"
   },
   "peerDependenciesMeta": {
-    "@vtex-us-se/ui": {
+    "@se-faststore/ui": {
       "optional": true
     },
-    "@vtex-us-se/resolvers": {
+    "@se-faststore/resolvers": {
       "optional": true
     }
   },
   "devDependencies": {
-    "@vtex-us-se/config": "workspace:*",
-    "@vtex-us-se/ui": "workspace:*",
-    "@vtex-us-se/resolvers": "workspace:*",
+    "@se-faststore/config": "workspace:*",
+    "@se-faststore/ui": "workspace:*",
+    "@se-faststore/resolvers": "workspace:*",
     "@types/node": "^22.7.0",
     "typescript": "^5.6.0"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public"
   }
 }

@@ -1,6 +1,6 @@
 import { useMemo } from 'react'
-import { useCarousel, useSwipeNavigation } from '@vtex-us-se/components'
-import type { BannerCarouselSlide } from '@vtex-us-se/components'
+import { useCarousel, useSwipeNavigation } from '@se-faststore/components'
+import type { BannerCarouselSlide } from '@se-faststore/components'
 import styles from './SeBannerCarousel.module.scss'
 import { SeBannerCarouselRoot } from './SeBannerCarouselRoot'
 import { SeBannerCarouselArrows, SeBannerCarouselDots } from './SeBannerCarouselControls'

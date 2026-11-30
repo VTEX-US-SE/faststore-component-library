@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeAssemblySet } from '@vtex-us-se/ui'
+import { SeAssemblySet } from '@se-faststore/ui'
 
 // NOTE: this component reads its data via useQuery_unstable and composes the set via
 // useLazyQuery_unstable (both from @faststore/core/experimental), mocked here with fixture

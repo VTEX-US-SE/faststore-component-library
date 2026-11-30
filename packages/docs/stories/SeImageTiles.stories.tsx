@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeImageTiles } from '@vtex-us-se/ui'
+import { SeImageTiles } from '@se-faststore/ui'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const TILE_A = { src: 'https://placehold.co/600x800', url: '#tile-a', alt: 'Placeholder tile A' }

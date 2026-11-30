@@ -1,5 +1,5 @@
 import { useEffect, useId } from 'react'
-import { useSkuMatrix, type B2bListingProduct, type MoneyFormat } from '@vtex-us-se/components/product-gallery-b2b'
+import { useSkuMatrix, type B2bListingProduct, type MoneyFormat } from '@se-faststore/components/product-gallery-b2b'
 import type { SeProductGalleryB2BLabels } from './SeProductGalleryB2B'
 import styles from './SeSkuMatrixDrawer.module.scss'
 

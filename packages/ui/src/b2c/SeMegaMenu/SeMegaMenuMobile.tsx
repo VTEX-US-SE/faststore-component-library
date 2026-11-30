@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 import type { HTMLAttributes } from 'react'
 import { Link } from '@faststore/ui'
-import type { MegaMenuItem, MegaMenuLogo, MegaMenuMobileNavigationState } from '@vtex-us-se/components'
+import type { MegaMenuItem, MegaMenuLogo, MegaMenuMobileNavigationState } from '@se-faststore/components'
 import styles from './SeMegaMenu.module.scss'
 
 export interface SeMegaMenuMobileProps extends HTMLAttributes<HTMLDivElement> {

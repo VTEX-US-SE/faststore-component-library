@@ -1,6 +1,6 @@
 import { forwardRef } from 'react'
 import type { HTMLAttributes, Ref } from 'react'
-import { BannerContext } from '@vtex-us-se/components'
+import { BannerContext } from '@se-faststore/components'
 
 export interface SeBannerRootTextImage {
   src: string

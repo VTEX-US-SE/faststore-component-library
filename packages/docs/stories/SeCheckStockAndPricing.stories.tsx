@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeCheckStockAndPricing } from '@vtex-us-se/ui/b2b'
+import { SeCheckStockAndPricing } from '@se-faststore/ui/b2b'
 import { signedIn, signedOut } from './b2bSession'
 
 // Storybook mocks the SKU search and the stock simulation. Try Ref IDs "GLV" (GLV-100…GLV-103,

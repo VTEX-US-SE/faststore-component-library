@@ -1,5 +1,5 @@
 import { useEffect, useId, useMemo, useRef, useState } from 'react'
-import { formatStockMoney, skuHref, useCheckStockAndPricing, useStockSkuSearch } from '@vtex-us-se/components/b2b'
+import { formatStockMoney, skuHref, useCheckStockAndPricing, useStockSkuSearch } from '@se-faststore/components/b2b'
 import { SeAddToPurchaseListButton } from '../SeAddToPurchaseList/SeAddToPurchaseListButton'
 import { SeStockImportModal } from './SeStockImportModal'
 import styles from './SeCheckStockAndPricing.module.scss'

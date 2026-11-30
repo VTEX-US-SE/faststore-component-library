@@ -1,7 +1,14 @@
 {
-  "name": "@vtex-us-se/ui",
+  "name": "@se-faststore/ui",
   "version": "0.11.0",
-  "description": "Styles and tokens on top of @vtex-us-se/components, with the FastStore v4 CMS schema for each component colocated alongside it.",
+  "description": "Styles and tokens on top of @se-faststore/components, with the FastStore v4 CMS schema for each component colocated alongside it.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/VTEX-US-SE/faststore-component-library.git",
+    "directory": "packages/ui"
+  },
+  "homepage": "https://github.com/VTEX-US-SE/faststore-component-library/tree/main/packages/ui#readme",
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
@@ -39,7 +46,7 @@
     "test": "node scripts/validate-css-module-purity.mjs"
   },
   "dependencies": {
-    "@vtex-us-se/components": "workspace:*"
+    "@se-faststore/components": "workspace:*"
   },
   "peerDependencies": {
     "react": ">=18",
@@ -47,7 +54,7 @@
     "@faststore/components": ">=3.99.4 <5"
   },
   "devDependencies": {
-    "@vtex-us-se/config": "workspace:*",
+    "@se-faststore/config": "workspace:*",
     "@types/react": "^18.3.0",
     "typescript": "^5.6.0",
     "include-media": "^1.4.10",
@@ -57,7 +64,6 @@
     "@faststore/components": "^3.99.4"
   },
   "publishConfig": {
-    "registry": "https://npm.pkg.github.com",
-    "access": "restricted"
+    "access": "public"
   }
 }

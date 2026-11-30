@@ -4,7 +4,7 @@ import {
   getSeFooterColumnVariant,
   getSeFooterSocialIconName,
   isExternalUrl,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import type {
   SeFooterAccordionBreakpoint,
   SeFooterColumn as SeFooterColumnData,
@@ -12,7 +12,7 @@ import type {
   SeFooterLogo,
   SeFooterPaymentMethods,
   SeFooterSocial,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeFooter.module.scss'
 
 export interface SeFooterProps {

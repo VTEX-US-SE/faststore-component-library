@@ -1,6 +1,6 @@
 import type { HTMLAttributes } from 'react'
 import { LinkButton } from '@faststore/ui'
-import { useFormattedPrice, type SeProductCardProduct } from '@vtex-us-se/components'
+import { useFormattedPrice, type SeProductCardProduct } from '@se-faststore/components'
 import styles from './SeProductCardWithButton.module.scss'
 
 export interface SeProductCardWithButtonProps

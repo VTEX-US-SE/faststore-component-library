@@ -4,7 +4,7 @@ import type {
   SeImageTilesAspectRatio,
   SeImageTilesCaptionPosition,
   SeImageTilesColumns,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeImageTiles.module.scss'
 
 export interface SeImageTilesProps extends HTMLAttributes<HTMLDivElement> {

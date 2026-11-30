@@ -37,31 +37,31 @@ const config: StorybookConfig = {
       // Must come AFTER the subpath aliases above: alias entries match in order, and a bare
       // '@faststore/core' entry also matches any '@faststore/core/...' import.
       '@faststore/core': fileURLToPath(new URL('./mocks/faststore-core.tsx', import.meta.url)),
-      '@vtex-us-se/ui/b2c': fileURLToPath(new URL('../../ui/src/b2c/index.ts', import.meta.url)),
-      '@vtex-us-se/ui/b2b': fileURLToPath(new URL('../../ui/src/b2b/index.ts', import.meta.url)),
-      '@vtex-us-se/ui': fileURLToPath(new URL('../../ui/src/index.ts', import.meta.url)),
-      '@vtex-us-se/components/product-gallery-b2b': fileURLToPath(
+      '@se-faststore/ui/b2c': fileURLToPath(new URL('../../ui/src/b2c/index.ts', import.meta.url)),
+      '@se-faststore/ui/b2b': fileURLToPath(new URL('../../ui/src/b2b/index.ts', import.meta.url)),
+      '@se-faststore/ui': fileURLToPath(new URL('../../ui/src/index.ts', import.meta.url)),
+      '@se-faststore/components/product-gallery-b2b': fileURLToPath(
         new URL('../../components/src/b2b/SeProductGalleryB2B/index.ts', import.meta.url),
       ),
-      '@vtex-us-se/components/product-listing': fileURLToPath(
+      '@se-faststore/components/product-listing': fileURLToPath(
         new URL('../../components/src/b2c/SeProductListing/index.ts', import.meta.url),
       ),
-      '@vtex-us-se/components/b2c': fileURLToPath(
+      '@se-faststore/components/b2c': fileURLToPath(
         new URL('../../components/src/b2c/index.ts', import.meta.url),
       ),
-      '@vtex-us-se/components/b2b': fileURLToPath(
+      '@se-faststore/components/b2b': fileURLToPath(
         new URL('../../components/src/b2b/index.ts', import.meta.url),
       ),
-      '@vtex-us-se/components': fileURLToPath(
+      '@se-faststore/components': fileURLToPath(
         new URL('../../components/src/index.ts', import.meta.url),
       ),
-      '@vtex-us-se/resolvers/b2c': fileURLToPath(
+      '@se-faststore/resolvers/b2c': fileURLToPath(
         new URL('../../resolvers/src/b2c/index.ts', import.meta.url),
       ),
-      '@vtex-us-se/resolvers/b2b': fileURLToPath(
+      '@se-faststore/resolvers/b2b': fileURLToPath(
         new URL('../../resolvers/src/b2b/index.ts', import.meta.url),
       ),
-      '@vtex-us-se/resolvers': fileURLToPath(new URL('../../resolvers/src/index.ts', import.meta.url)),
+      '@se-faststore/resolvers': fileURLToPath(new URL('../../resolvers/src/index.ts', import.meta.url)),
     }
 
     viteConfig.css ??= {}

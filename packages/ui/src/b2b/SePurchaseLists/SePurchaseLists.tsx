@@ -1,5 +1,5 @@
 import { useState, type FormEvent } from 'react'
-import { PURCHASE_LIST_ERROR_MESSAGES, usePurchaseLists, type PurchaseListVisibility } from '@vtex-us-se/components/b2b'
+import { PURCHASE_LIST_ERROR_MESSAGES, usePurchaseLists, type PurchaseListVisibility } from '@se-faststore/components/b2b'
 import { SePurchaseListDetail } from './SePurchaseListDetail'
 import styles from './SePurchaseLists.module.scss'
 

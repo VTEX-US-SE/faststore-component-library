@@ -1,5 +1,5 @@
-import { useB2bProductCard } from '@vtex-us-se/components/b2b'
-import type { SeProductSummary } from '@vtex-us-se/components/b2b'
+import { useB2bProductCard } from '@se-faststore/components/b2b'
+import type { SeProductSummary } from '@se-faststore/components/b2b'
 import styles from './SeCustomProductCard.module.scss'
 
 export type SeCustomProductCardProps = {

@@ -1,4 +1,8 @@
-# @vtex-us-se/resolvers
+# @se-faststore/resolvers
+
+> **No official support.** Maintained by VTEX's Solutions Engineering team for demos and proofs
+> of concept; not a VTEX product and not covered by VTEX support. See the
+> [repository README](https://github.com/VTEX-US-SE/faststore-component-library#readme).
 
 Server-only GraphQL resolvers, typeDefs, and client query strings for custom FastStore v4
 operations — no React, no styles. Organized by GraphQL **operation** (e.g. `assemblySet`), not
@@ -26,11 +30,11 @@ src/<segment>/<operationName>/
    Codegen statically scans source text; it never executes your code to see what a variable
    actually holds.
 
-That second point is why **any `@vtex-us-se/ui` component whose logic touches this package must
+That second point is why **any `@se-faststore/ui` component whose logic touches this package must
 be added with `se-components add <ComponentName>`, never imported directly from the npm
 package** — `add` detects this automatically (see below) and copies the component's full
 source into your project, with every operation's query/mutation text inlined as a literal at
-copy time. A plain `import { SeAssemblySet } from '@vtex-us-se/ui'` will resolve, render its
+copy time. A plain `import { SeAssemblySet } from '@se-faststore/ui'` will resolve, render its
 skeleton or nothing at all, and never actually fetch data — there is no error, which is exactly
 what made this hard to debug the first time.
 
@@ -85,7 +89,7 @@ GraphQL server.
 ### `assemblySet` (b2c)
 
 Customisable set builder ("build your own kit"). See
-[`@vtex-us-se/ui`'s `SeAssemblySet`](../ui/README.md#seassemblyset) for the component that
+[`@se-faststore/ui`'s `SeAssemblySet`](../ui/README.md#seassemblyset) for the component that
 consumes this.
 
 - **Server:** `createAssemblySetResolver(config)` returns a map spanning `StoreProduct`
@@ -100,7 +104,7 @@ consumes this.
 
 "Request buyer access" form submissions from prospective B2B organizations, stored as Master
 Data v2 documents. Ported from `faststore-b2b-buyer-portal-kit`'s `submitOrganizationRequest`.
-See [`@vtex-us-se/ui`'s `SeRequestToBuy`](../ui/README.md#b2b) for the component.
+See [`@se-faststore/ui`'s `SeRequestToBuy`](../ui/README.md#b2b) for the component.
 
 - **Server:** `createOrganizationRequestResolver(config)` returns the single
   `Mutation.seSubmitOrganizationRequest` field resolver (`resolverShape: "field"`,
@@ -126,7 +130,7 @@ See [`@vtex-us-se/ui`'s `SeRequestToBuy`](../ui/README.md#b2b) for the component
 ### Buyer Portal kit, wave 2 (b2b)
 
 The rest of [`faststore-b2b-buyer-portal-kit`](https://github.com/VTEX-US-SE/faststore-b2b-buyer-portal-kit)'s
-GraphQL, one operation per component (see [`@vtex-us-se/ui`](../ui/README.md#b2b)). Every field is
+GraphQL, one operation per component (see [`@se-faststore/ui`](../ui/README.md#b2b)). Every field is
 `se`-prefixed so a store that already installed the kit's own unprefixed resolvers doesn't get
 conflicting definitions. Shared changes from the kit:
 

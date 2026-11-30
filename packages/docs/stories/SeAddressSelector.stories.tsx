@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeAddressSelector } from '@vtex-us-se/ui/b2b'
+import { SeAddressSelector } from '@se-faststore/ui/b2b'
 import { signedIn, signedOut } from './b2bSession'
 
 // Storybook mocks the query with four addresses (three "commercial"). On first load the mock

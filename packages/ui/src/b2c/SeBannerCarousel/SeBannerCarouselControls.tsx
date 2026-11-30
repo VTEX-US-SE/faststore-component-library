@@ -1,5 +1,5 @@
 import { Icon } from '@faststore/ui'
-import { useCarouselContext } from '@vtex-us-se/components'
+import { useCarouselContext } from '@se-faststore/components'
 
 export interface SeBannerCarouselArrowsProps {
   testId?: string

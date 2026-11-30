@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { gql } from '@faststore/core/api'
 import { sessionStore_unstable, useLazyQuery_unstable, useSession_unstable } from '@faststore/core/experimental'
-import { SE_SHOPPER_ADDRESSES_QUERY } from '@vtex-us-se/resolvers/b2b'
+import { SE_SHOPPER_ADDRESSES_QUERY } from '@se-faststore/resolvers/b2b'
 
 const SHOPPER_ADDRESSES_QUERY = gql(SE_SHOPPER_ADDRESSES_QUERY)
 

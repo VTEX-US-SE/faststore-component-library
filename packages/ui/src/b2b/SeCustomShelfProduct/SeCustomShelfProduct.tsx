@@ -1,5 +1,5 @@
-import { useB2bShelfProducts } from '@vtex-us-se/components/b2b'
-import type { SeShelfFacet, SeShelfSort } from '@vtex-us-se/components/b2b'
+import { useB2bShelfProducts } from '@se-faststore/components/b2b'
+import type { SeShelfFacet, SeShelfSort } from '@se-faststore/components/b2b'
 import { SeCustomProductCard } from '../SeCustomProductCard/SeCustomProductCard'
 import styles from './SeCustomShelfProduct.module.scss'
 
