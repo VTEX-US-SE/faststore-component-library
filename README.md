@@ -96,9 +96,12 @@ plain npm import can never work for those.
   pass before merging (branch protection on `main`).
 - **`.github/workflows/release.yml`** — Changesets-driven versioning and publishing to the
   public npm registry (npmjs.com) under the `@se-faststore` org, on push to `main`. Authenticates
-  with the `NPM_TOKEN` repo secret (a granular npm access token with read-write on the
-  `@se-faststore` packages); the token expires, so rotate it before it does or the next release
-  fails at publish. Consumers need no token or `.npmrc`. Versions published before the move live
+  with npm **trusted publishing** (OIDC, `id-token: write`): no npm token is stored anywhere, and
+  every version gets a provenance attestation linking it to the commit and workflow run. Each
+  package has `VTEX-US-SE/faststore-component-library` + `release.yml` set as its Trusted
+  Publisher on npmjs.com; **a new package must be published once by hand (or with a temporary
+  token) before its Trusted Publisher can be configured**, and renaming `release.yml` breaks
+  publishing until the npm settings are updated. Consumers need no token or `.npmrc`. Versions published before the move live
   on GitHub Packages under the old `@vtex-us-se` scope and are no longer updated.
 - **Changesets** (`.changeset/`) handles independent semver per package. Every publishable
   change is declared with `pnpm changeset`; on push to `main`, `release.yml` versions and

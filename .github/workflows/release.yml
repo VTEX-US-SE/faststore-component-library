@@ -12,6 +12,11 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     permissions:
       contents: write
+      # npm trusted publishing (OIDC): npm exchanges this job's GitHub identity token for a
+      # short-lived publish credential, so there is no npm token stored anywhere. Configured per
+      # package on npmjs.com (Settings -> Trusted Publisher: GitHub Actions,
+      # VTEX-US-SE/faststore-component-library, workflow release.yml).
+      id-token: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -29,6 +34,11 @@ jobs:
           registry-url: https://registry.npmjs.org
           scope: '@se-faststore'
 
+      # Trusted publishing needs npm >= 11.5.1; Node 20 ships npm 10. pnpm 9's `pnpm publish`
+      # (what `changeset publish` runs) shells out to the npm on PATH for the actual upload.
+      - name: Upgrade npm for trusted publishing
+        run: npm install -g npm@^11.5.1
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
@@ -43,11 +53,8 @@ jobs:
       # bump lands on main without a review step of its own; acceptable for this low-stakes
       # internal library. If there are no pending changesets, this is a no-op.
       - name: Version and publish
-        env:
-          # Public npm (npmjs.com), org @se-faststore. NPM_TOKEN is a granular access token with
-          # read-write on the @se-faststore packages, stored as a repo secret. It expires, so it
-          # needs rotating; once every package exists on npm, trusted publishing (OIDC) can replace it.
-          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        # No NODE_AUTH_TOKEN: publishing to npm (org @se-faststore) authenticates via OIDC, see
+        # `id-token: write` above. Provenance attestations are generated automatically.
         run: |
           pnpm version-packages
 
