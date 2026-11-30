@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SePurchaseLists } from '@vtex-us-se/ui/b2b'
+import { SePurchaseLists } from '@se-faststore/ui/b2b'
 import { signedIn, signedOut } from './b2bSession'
 
 // Storybook keeps the lists in memory (reset on reload): one owned list, and one shared by a

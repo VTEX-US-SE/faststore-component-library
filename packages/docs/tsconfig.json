@@ -1,5 +1,5 @@
 {
-  "extends": "@vtex-us-se/config/tsconfig.base.json",
+  "extends": "@se-faststore/config/tsconfig.base.json",
   "compilerOptions": {
     "noEmit": true
   },

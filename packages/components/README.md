@@ -1,14 +1,18 @@
-# @vtex-us-se/components
+# @se-faststore/components
+
+> **No official support.** Maintained by VTEX's Solutions Engineering team for demos and proofs
+> of concept; not a VTEX product and not covered by VTEX support. See the
+> [repository README](https://github.com/VTEX-US-SE/faststore-component-library#readme).
 
 Logic and accessibility for React components, **no styles**. Each component here exposes its
 behavior (hooks, state management, ARIA) and leaves the visual rendering to
-[`@vtex-us-se/ui`](../ui/README.md), which consumes it and applies styles + CMS schema.
+[`@se-faststore/ui`](../ui/README.md), which consumes it and applies styles + CMS schema.
 
 ## B2C vs. B2B entry points
 
-Same split as `@vtex-us-se/ui`: `@vtex-us-se/components` (root) only re-exports B2C hooks;
+Same split as `@se-faststore/ui`: `@se-faststore/components` (root) only re-exports B2C hooks;
 B2B-only hooks (and their `@faststore/core` dependency) live behind
-`@vtex-us-se/components/b2b`.
+`@se-faststore/components/b2b`.
 
 ## Components
 
@@ -16,15 +20,15 @@ B2B-only hooks (and their `@faststore/core` dependency) live behind
 
 - **`SeBanner`** — hooks and behavior for the banner section (mobile detection, layout style
   calculation, shared context, HTML sanitization, responsive image `srcSet`). See
-  [`@vtex-us-se/ui`](../ui/README.md#components) for the rendered component.
+  [`@se-faststore/ui`](../ui/README.md#components) for the rendered component.
 
 - **`useAssemblySet`** — orchestrates `SeAssemblySet`: reads the parent SKU's assembly option
-  via [`@vtex-us-se/resolvers`](../resolvers/README.md), tracks the shopper's selection against
+  via [`@se-faststore/resolvers`](../resolvers/README.md), tracks the shopper's selection against
   each group's min/max gate, and composes the set into the cart. **This is never imported
   directly in a real project** — its `gql()` calls only work when this hook's source is copied
   into the consuming project with its query/mutation text inlined, which
   [`se-components add SeAssemblySet`](../cli/README.md#add) does automatically. See
-  [`@vtex-us-se/ui`](../ui/README.md#seassemblyset) for the rendered component.
+  [`@se-faststore/ui`](../ui/README.md#seassemblyset) for the rendered component.
 
 - **`SeMegaMenu`** — hover state, mobile drawer navigation, hamburger-button wiring, and
   escape-to-close behavior for the mega menu. No GraphQL.
@@ -48,7 +52,7 @@ B2B-only hooks (and their `@faststore/core` dependency) live behind
 
 - **`SeProductListing`** — `useSeProductListingTitle` (category title from FastStore's page
   context via `usePage`/`isPLP`) and `SeProductListingGallery` (the native
-  `ProductGallerySection`), from the `@vtex-us-se/components/product-listing` subpath only, not
+  `ProductGallerySection`), from the `@se-faststore/components/product-listing` subpath only, not
   the barrels. Public `@faststore/core` exports only, but they must be the store's own instance,
   so the component ships by source copy (`// @se-components source-copy: core-runtime`). Recheck
   these exports on a core bump. No GraphQL of its own.
@@ -63,13 +67,13 @@ B2B-only hooks (and their `@faststore/core` dependency) live behind
 - **`SeValuePropCards`** — `useSeValuePropCardsFilter` / `filterSeValuePropCards`: language and
   customer-class filtering of the cards. No GraphQL.
 
-See [`@vtex-us-se/ui`](../ui/README.md#components) for each component's rendered UI.
+See [`@se-faststore/ui`](../ui/README.md#components) for each component's rendered UI.
 
 ### B2B
 
 - **`SeWelcomeBackMessage`** — `useB2bSession()`, a thin wrapper around FastStore's own
   (experimental) `useSession_unstable` that extracts just the B2B slice. See
-  [`@vtex-us-se/ui`](../ui/README.md#components) for the rendered component.
+  [`@se-faststore/ui`](../ui/README.md#components) for the rendered component.
 - **`SeActionHubBulletinBoard`**, **`SeCategoryBanners`** — types only. No GraphQL.
 - **`SeFooterB2B`** — types + `useNewsletterSubscription()`: email state and submit for FastStore's
   native `subscribeToNewsletter` mutation (via `useNewsletter_unstable`), surfacing both a rejected
@@ -87,7 +91,7 @@ None of the B2B hooks above call a custom GraphQL operation, so they all ship as
 
 - **`SeRequestToBuy`** — `useRequestToBuyForm()`: form values, `setField`, `submit` and a
   `status` (`idle` / `submitting` / `success` / `invalid` / `error`) for the
-  `seSubmitOrganizationRequest` mutation (`@vtex-us-se/resolvers`' `organizationRequest`). Reads
+  `seSubmitOrganizationRequest` mutation (`@se-faststore/resolvers`' `organizationRequest`). Reads
   the outcome from the awaited lazy-query call rather than a `useEffect` on its `data` (the kit's
   approach, which never re-fired for a second identical result). **Calls its own GraphQL** — it
   reaches a project only through `se-components add SeRequestToBuy`'s source copy.
@@ -103,7 +107,7 @@ None of the B2B hooks above call a custom GraphQL operation, so they all ship as
   cheap tiles), `useLowStockItems()`, `budgetRemainingPercent()`, `lowStockProductHref()`.
 - **`SeAddressSelector`** — `useAddressSelector()`: addresses, current one, `select()` (writes
   FastStore's session through `sessionStore_unstable`), default-address bootstrap.
-- **`SeProductGalleryB2B`** — exported from the **`@vtex-us-se/components/product-gallery-b2b`**
+- **`SeProductGalleryB2B`** — exported from the **`@se-faststore/components/product-gallery-b2b`**
   subpath only (`core-runtime` source copy, like `product-listing`): `productGalleryWithCard()`,
   `useB2bListingCard()`, `useSkuMatrix()`.
 - **`SeCheckStockAndPricing`** — `useCheckStockAndPricing()` (rows, `addSkus`, `importCsv` /

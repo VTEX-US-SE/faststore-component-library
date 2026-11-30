@@ -7,7 +7,7 @@ import {
   useB2bShopper,
   useRecentOrders,
   useSpendOverview,
-} from '@vtex-us-se/components/b2b'
+} from '@se-faststore/components/b2b'
 import styles from './SeRecentOrdersSpendOverview.module.scss'
 
 export type SeRecentOrdersSpendOverviewProps = {

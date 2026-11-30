@@ -1,7 +1,7 @@
 // @se-components source-copy: core-runtime
 // Overrides FastStore's own product gallery section, which only works against the store's own
 // @faststore/core instance (page context, search state, cart). So the CLI copies this component
-// into the store, and it is exported from the `@vtex-us-se/components/product-gallery-b2b`
+// into the store, and it is exported from the `@se-faststore/components/product-gallery-b2b`
 // subpath only, never from the package barrels (see SeProductListing).
 import { useMemo, useState, type ComponentType } from 'react'
 import { getOverriddenSection, ProductGallerySection } from '@faststore/core'

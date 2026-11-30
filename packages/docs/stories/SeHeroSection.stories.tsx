@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeHeroSection } from '@vtex-us-se/ui'
+import { SeHeroSection } from '@se-faststore/ui'
 
 // Storybook-only placeholder fixture — not a real VTEX/Thumbor asset URL.
 const PLACEHOLDER_IMAGE = { src: 'https://placehold.co/1600x900', alt: 'Placeholder hero background' }

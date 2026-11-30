@@ -1,7 +1,7 @@
 import { forwardRef } from 'react'
 import type { HTMLAttributes } from 'react'
 import { Link } from '@faststore/ui'
-import type { MegaMenuItem } from '@vtex-us-se/components'
+import type { MegaMenuItem } from '@se-faststore/components'
 import styles from './SeMegaMenu.module.scss'
 
 export interface SeMegaMenuDesktopProps extends HTMLAttributes<HTMLElement> {

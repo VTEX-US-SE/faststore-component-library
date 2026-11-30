@@ -1,4 +1,4 @@
-import type { CategoryBanner } from '@vtex-us-se/components/b2b'
+import type { CategoryBanner } from '@se-faststore/components/b2b'
 import styles from './SeCategoryBanners.module.scss'
 
 export type SeCategoryBannersProps = {

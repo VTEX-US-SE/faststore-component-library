@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeProductCardWithButton } from '@vtex-us-se/ui'
+import { SeProductCardWithButton } from '@se-faststore/ui'
 
 // Storybook-only placeholder fixture — not real VTEX/Thumbor asset or catalog data.
 const PLACEHOLDER_PRODUCT = {

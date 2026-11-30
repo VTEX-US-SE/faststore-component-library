@@ -6,7 +6,7 @@ import {
   SE_ADD_TO_PURCHASE_LIST_ADD_ITEMS_MUTATION,
   SE_ADD_TO_PURCHASE_LIST_CREATE_MUTATION,
   SE_ADD_TO_PURCHASE_LIST_LISTS_QUERY,
-} from '@vtex-us-se/resolvers/b2b'
+} from '@se-faststore/resolvers/b2b'
 import {
   purchaseListItemsFrom,
   type AddToPurchaseListError,

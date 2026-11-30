@@ -112,7 +112,7 @@ export function createAssemblySetResolver(config: VtexApiConfig) {
 
   if (!config.checkoutBaseUrl) {
     console.warn(
-      '[@vtex-us-se/resolvers] createAssemblySetResolver: no checkoutBaseUrl configured — composing a set will ' +
+      '[@se-faststore/resolvers] createAssemblySetResolver: no checkoutBaseUrl configured — composing a set will ' +
         `call the VTEX platform host directly (https://${config.storeId}.${environment}.com.br). If this project ` +
         "proxies /api/checkout/* through its own storefront domain (common, to keep checkout cookies same-origin), " +
         'pass that domain as checkoutBaseUrl instead.',

@@ -1,4 +1,4 @@
-import { useB2bSession } from '@vtex-us-se/components/b2b'
+import { useB2bSession } from '@se-faststore/components/b2b'
 import styles from './SeWelcomeBackMessage.module.scss'
 
 export type SeWelcomeBackMessageProps = {

@@ -4,7 +4,7 @@ import {
   useAddToPurchaseList,
   type AddToPurchaseListProduct,
   type AddToPurchaseListVisibility,
-} from '@vtex-us-se/components/b2b'
+} from '@se-faststore/components/b2b'
 import styles from './SeAddToPurchaseList.module.scss'
 
 export type SeAddToPurchaseListLabels = {

@@ -1,6 +1,6 @@
 import { Icon } from '@faststore/ui'
-import { useSeValuePropCardsFilter } from '@vtex-us-se/components'
-import type { SeValuePropCardsItem } from '@vtex-us-se/components'
+import { useSeValuePropCardsFilter } from '@se-faststore/components'
+import type { SeValuePropCardsItem } from '@se-faststore/components'
 import styles from './SeValuePropCards.module.scss'
 
 export interface SeValuePropCardsProps {

@@ -38,7 +38,7 @@ const MAX_LENGTH = {
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-const LOG_PREFIX = '[@vtex-us-se/resolvers] seSubmitOrganizationRequest:'
+const LOG_PREFIX = '[@se-faststore/resolvers] seSubmitOrganizationRequest:'
 
 type Document = Record<string, string>
 

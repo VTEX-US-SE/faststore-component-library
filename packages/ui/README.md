@@ -1,7 +1,11 @@
-# @vtex-us-se/ui
+# @se-faststore/ui
+
+> **No official support.** Maintained by VTEX's Solutions Engineering team for demos and proofs
+> of concept; not a VTEX product and not covered by VTEX support. See the
+> [repository README](https://github.com/VTEX-US-SE/faststore-component-library#readme).
 
 Styles and tokens that consume the logic from
-[`@vtex-us-se/components`](../components/README.md).
+[`@se-faststore/components`](../components/README.md).
 
 ## Convention: CMS schema colocated with the component
 
@@ -16,11 +20,11 @@ packages/ui/src/<segment>/<ComponentName>/
 └── <ComponentName>.schema.jsonc
 ```
 
-This lets [`@vtex-us-se/cli`](../cli/README.md) copy the corresponding `.schema.jsonc` into the
+This lets [`@se-faststore/cli`](../cli/README.md) copy the corresponding `.schema.jsonc` into the
 consuming project's `cms/faststore/`, without the team having to keep it in sync by hand.
 
-**A component whose logic (in `@vtex-us-se/components`) calls a GraphQL operation from
-[`@vtex-us-se/resolvers`](../resolvers/README.md) must always be added with
+**A component whose logic (in `@se-faststore/components`) calls a GraphQL operation from
+[`@se-faststore/resolvers`](../resolvers/README.md) must always be added with
 `se-components add <ComponentName>`, never imported directly from this package** — `add`
 detects this and copies the component's full source instead of just its schema, so its
 `gql(...)` calls end up as literal text inside your own project (see
@@ -52,18 +56,18 @@ component's own local class instead:
 }
 ```
 
-`pnpm --filter @vtex-us-se/ui test` runs `scripts/validate-css-module-purity.mjs`, which compiles
+`pnpm --filter @se-faststore/ui test` runs `scripts/validate-css-module-purity.mjs`, which compiles
 every `.module.scss` with the real Sass compiler and re-applies this exact rule — run it before
 assuming a new component's styles are fine just because Storybook renders them.
 
 ## B2C vs. B2B entry points
 
-- `@vtex-us-se/ui` (root) — B2C only. `import { SeBanner } from '@vtex-us-se/ui'`.
-- `@vtex-us-se/ui/b2b` — B2B only. `import { SeWelcomeBackMessage, SeFooterB2B } from '@vtex-us-se/ui/b2b'`.
+- `@se-faststore/ui` (root) — B2C only. `import { SeBanner } from '@se-faststore/ui'`.
+- `@se-faststore/ui/b2b` — B2B only. `import { SeWelcomeBackMessage, SeFooterB2B } from '@se-faststore/ui/b2b'`.
 
 The root entry point deliberately does **not** re-export B2B components, so a B2C-only project
 never pulls in B2B-only dependencies (`@faststore/core`, in particular) just by importing
-`@vtex-us-se/ui`.
+`@se-faststore/ui`.
 
 ## Components
 
@@ -169,12 +173,12 @@ never pulls in B2B-only dependencies (`@faststore/core`, in particular) just by 
 - **`SeWelcomeBackMessage`** — signed-in B2B greeting (`Welcome back, <name>`). Ported from
   [`faststore-b2b-buyer-portal-kit`](https://github.com/VTEX-US-SE/faststore-b2b-buyer-portal-kit).
   Needs `@faststore/core` (peer, optional — only required if you actually import from
-  `@vtex-us-se/ui/b2b`) and a real FastStore project with the Buyer Portal plugin enabled and a
+  `@se-faststore/ui/b2b`) and a real FastStore project with the Buyer Portal plugin enabled and a
   B2B session; renders nothing (returns `null`) outside of one. See
   [`SeWelcomeBackMessage.tsx`](src/b2b/SeWelcomeBackMessage/SeWelcomeBackMessage.tsx).
 
 The components below are the rest of that kit's "wave 1": everything in it that needs no custom
-GraphQL operation, so all are plain npm imports from `@vtex-us-se/ui/b2b` (same optional
+GraphQL operation, so all are plain npm imports from `@se-faststore/ui/b2b` (same optional
 `@faststore/core` peer). Ported with the kit's `swiper` carousels and JS screen-size hooks
 replaced by CSS (scroll-snap strips, media queries), so there's no extra dependency and no
 desktop-then-mobile re-render on first load. The kit expects every store's theme to define a set of
@@ -207,7 +211,7 @@ values when they're missing, instead of rendering transparent backgrounds.
   `getOverriddenSection`). Uses the default `loginUrl`.
 
 - **`SeRequestToBuy`** — "request buyer access" form for prospective organizations, stored in
-  Master Data through `@vtex-us-se/resolvers`' `organizationRequest` operation. The first B2B
+  Master Data through `@se-faststore/resolvers`' `organizationRequest` operation. The first B2B
   component with **its own GraphQL**, so — like `SeAssemblySet` — it must be added with
   `se-components add SeRequestToBuy` (source copy, mutation text inlined) plus
   `se-components add-resolver organizationRequest`, never imported from the package: with no
@@ -243,7 +247,7 @@ dialogs — so a store installs no extra dependency, and nothing needs FastStore
   product's SKUs and a "View options" SKU matrix that adds several SKUs to the cart at once
   (through FastStore's own `useBuyButton`). `add-resolver b2bProductFields`, which writes the
   `ClientManyProducts` fragment. **Source-copy only, like `SeProductListing`** (it overrides a
-  native section), so it isn't exported from `@vtex-us-se/ui/b2b`. Catalog descriptions are shown
+  native section), so it isn't exported from `@se-faststore/ui/b2b`. Catalog descriptions are shown
   as plain text, never injected as HTML.
 - **`SeCheckStockAndPricing`** — worksheet: add SKUs by Ref ID (search) or a `refId,quantity`
   CSV (`,` or `;`, quoted fields; template generated in the browser instead of the kit's Google

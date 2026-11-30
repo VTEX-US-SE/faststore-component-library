@@ -1,4 +1,8 @@
-# @vtex-us-se/cli
+# @se-faststore/cli
+
+> **No official support.** Maintained by VTEX's Solutions Engineering team for demos and proofs
+> of concept; not a VTEX product and not covered by VTEX support. See the
+> [repository README](https://github.com/VTEX-US-SE/faststore-component-library#readme).
 
 Internal team CLI. Two commands: `se-components add <ComponentName>` and
 `se-components add-resolver <operationName>`.
@@ -10,15 +14,15 @@ se-components add SeBanner
 se-components add SeAssemblySet
 ```
 
-Always copies `<ComponentName>.schema.jsonc` from whichever `@vtex-us-se/ui` is installed in
+Always copies `<ComponentName>.schema.jsonc` from whichever `@se-faststore/ui` is installed in
 the **consuming project** into `cms/faststore/components/cms_component__<ComponentName>.jsonc`.
 
-Then, depending on whether the component's logic touches `@vtex-us-se/resolvers`:
+Then, depending on whether the component's logic touches `@se-faststore/resolvers`:
 
 - **No GraphQL (e.g. `SeBanner`):** registers it in `src/components/index.tsx` as a plain npm
-  import — `import { ComponentName } from '@vtex-us-se/ui/<segment>'`.
+  import — `import { ComponentName } from '@se-faststore/ui/<segment>'`.
 - **Has GraphQL (e.g. `SeAssemblySet`):** copies the component's **full source** — both its
-  `@vtex-us-se/ui` files and the matching logic folder in `@vtex-us-se/components` — into
+  `@se-faststore/ui` files and the matching logic folder in `@se-faststore/components` — into
   `src/components/sections/<ComponentName>/` (flattened into one folder), then registers that
   local copy in `src/components/index.tsx` instead. See
   [`packages/resolvers/README.md`](../resolvers/README.md#read-this-first-two-ways-a-component-reaches-this-package)
@@ -31,17 +35,17 @@ Then, depending on whether the component's logic touches `@vtex-us-se/resolvers`
   files in the project's own `src/`; a file in `node_modules` gets the separate
   `node_modules/@faststore/core` copy, whose React contexts (`usePage`, the native sections that
   read them) are never provided. A component opts in with a
-  `// @se-components source-copy: core-runtime` comment in its `@vtex-us-se/components` logic.
+  `// @se-components source-copy: core-runtime` comment in its `@se-faststore/components` logic.
 
 During that copy, every cross-package import is rewritten so the copied files work standing
 alone:
-- `@vtex-us-se/components(/segment)` → `./index` (the copied components-package barrel now
+- `@se-faststore/components(/segment)` → `./index` (the copied components-package barrel now
   sits right next to the file importing it)
-- `@vtex-us-se/resolvers/<subpath>` named imports that resolve to a **string** (a query/mutation
+- `@se-faststore/resolvers/<subpath>` named imports that resolve to a **string** (a query/mutation
   constant) are inlined as a literal template string wherever they're passed to `gql(...)`, and
   dropped from the import entirely
 
-**Components that reuse another component's UI.** A copied `@vtex-us-se/ui` file may import a
+**Components that reuse another component's UI.** A copied `@se-faststore/ui` file may import a
 sibling component by relative path (`from '../SeAddToPurchaseList/SeAddToPurchaseListButton'`,
 as `SeCheckStockAndPricing` does). `add` then copies that sibling's full source too, into
 `<source-dir>/../<Sibling>/` — exactly where the import points — and so on for the sibling's own
@@ -65,7 +69,7 @@ se-components add SeBanner --force   # overwrite an existing schema file
 ```
 
 **Re-running after a library upgrade:** `add` never overwrites a source file that already
-exists, so picking up changes from a newer `@vtex-us-se/ui`/`@vtex-us-se/components` means
+exists, so picking up changes from a newer `@se-faststore/ui`/`@se-faststore/components` means
 either re-applying your own edits by hand afterward, or deleting the component's folder under
 `src/components/sections/` first so the next run copies the fresh version.
 
@@ -106,7 +110,7 @@ suggestion otherwise, never silently dropped.
 The client query wrapper (`src/utils/<file>.ts` by default, `--client-dir`) embeds the
 operation's query/mutation **text literally** — not an import of the constant — for the same
 codegen-visibility reason `add`'s source-copy mode exists. Re-run this command (it won't
-overwrite an existing copy) after a `@vtex-us-se/resolvers` upgrade that changes the operation.
+overwrite an existing copy) after a `@se-faststore/resolvers` upgrade that changes the operation.
 
 The wrapper is **skipped** when your `src/` already defines the operation — typically a
 component `add` copied in source form, whose hook carries its own inlined copy. FastStore's
@@ -115,7 +119,7 @@ once one copy changes (an upgrade re-copies one file but not the other), the who
 fails with `Not all operations have an unique name` and generates nothing. For the same reason
 `add` warns when a component it copies defines an operation that already exists elsewhere in
 `src/` (e.g. a wrapper from running `add-resolver` first). The wrapper is only for writing your
-**own** component against a `@vtex-us-se/resolvers` operation directly.
+**own** component against a `@se-faststore/resolvers` operation directly.
 
 **Fragments.** An operation whose `meta.json` declares `"fragments": { "<FragmentName>": "<export>" }`
 (e.g. `b2bProductFields` → `ClientManyProducts`) gets `src/fragments/<FragmentName>.ts` written
@@ -139,11 +143,11 @@ se-components add-resolver assemblySet --force   # overwrite an existing typeDef
 
 ## Requirements
 
-`@vtex-us-se/ui` and/or `@vtex-us-se/resolvers` must already be installed in the project where
+`@se-faststore/ui` and/or `@se-faststore/resolvers` must already be installed in the project where
 these commands run (peer dependencies of this CLI, not bundled) — both commands error out with
 a clear message if the relevant package can't be resolved from the current working directory.
 
 ```bash
-pnpm --filter @vtex-us-se/cli build
+pnpm --filter @se-faststore/cli build
 node packages/cli/bin/se-components.js add SeBanner
 ```

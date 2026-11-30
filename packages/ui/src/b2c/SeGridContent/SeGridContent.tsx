@@ -4,7 +4,7 @@ import type {
   SeGridContentImage,
   SeGridContentItem,
   SeGridContentVariant,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeGridContent.module.scss'
 
 export interface SeGridContentProps {

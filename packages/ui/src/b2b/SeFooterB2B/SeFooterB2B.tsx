@@ -1,11 +1,11 @@
 import { useState, type FormEvent } from 'react'
-import { useNewsletterSubscription } from '@vtex-us-se/components/b2b'
+import { useNewsletterSubscription } from '@se-faststore/components/b2b'
 import type {
   FooterB2BBottomBar,
   FooterB2BColumn,
   FooterB2BNewsletter,
   FooterB2BSocialLink,
-} from '@vtex-us-se/components/b2b'
+} from '@se-faststore/components/b2b'
 import styles from './SeFooterB2B.module.scss'
 
 export type SeFooterB2BProps = {

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeProductReviews } from '@vtex-us-se/ui'
-import type { SeProductReview } from '@vtex-us-se/components'
+import { SeProductReviews } from '@se-faststore/ui'
+import type { SeProductReview } from '@se-faststore/components'
 
 // Storybook-only placeholder fixtures.
 const reviews: SeProductReview[] = [

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeLearnMoreSection } from '@vtex-us-se/ui'
-import type { SeLearnMoreSectionBlurb } from '@vtex-us-se/components'
+import { SeLearnMoreSection } from '@se-faststore/ui'
+import type { SeLearnMoreSectionBlurb } from '@se-faststore/components'
 
 // Storybook-only placeholder fixture — not a real VTEX/Thumbor asset URL.
 const PLACEHOLDER_IMAGE = { src: 'https://placehold.co/800x900', alt: 'Placeholder illustrative image' }

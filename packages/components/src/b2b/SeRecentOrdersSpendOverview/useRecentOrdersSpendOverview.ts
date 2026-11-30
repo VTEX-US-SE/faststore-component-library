@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { gql } from '@faststore/core/api'
 import { useLazyQuery_unstable, useSession_unstable } from '@faststore/core/experimental'
-import { SE_RECENT_ORDERS_QUERY, SE_SPEND_OVERVIEW_QUERY } from '@vtex-us-se/resolvers/b2b'
+import { SE_RECENT_ORDERS_QUERY, SE_SPEND_OVERVIEW_QUERY } from '@se-faststore/resolvers/b2b'
 import {
   readShopperCache,
   writeShopperCache,

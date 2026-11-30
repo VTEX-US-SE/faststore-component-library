@@ -1,4 +1,4 @@
-import type { SeLearnMoreSectionBlurb, SeLearnMoreSectionImage } from '@vtex-us-se/components'
+import type { SeLearnMoreSectionBlurb, SeLearnMoreSectionImage } from '@se-faststore/components'
 import styles from './SeLearnMoreSection.module.scss'
 
 export interface SeLearnMoreSectionProps {

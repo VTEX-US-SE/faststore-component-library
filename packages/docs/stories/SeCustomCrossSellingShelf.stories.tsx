@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeCustomCrossSellingShelf } from '@vtex-us-se/ui/b2b'
+import { SeCustomCrossSellingShelf } from '@se-faststore/ui/b2b'
 import { signedIn } from './b2bSession'
 
 // The real section reads the PDP context and queries cross-selling itself; the Storybook mock of

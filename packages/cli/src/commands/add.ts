@@ -15,11 +15,11 @@ export const addCommand = new Command('add')
   .description(
     'Adds a component to the consuming project: copies its CMS schema into cms/faststore/, and registers it ' +
       'in the custom-sections index file (src/components/index.tsx, created or merged into if missing an entry). ' +
-      'For components whose logic touches @vtex-us-se/resolvers (their GraphQL operations can never be seen by ' +
+      'For components whose logic touches @se-faststore/resolvers (their GraphQL operations can never be seen by ' +
       "this project's own codegen if only imported from node_modules), copies the component's full source " +
       'instead of just its schema, with operation text inlined -- see packages/resolvers/README.md.',
   )
-  .argument('<componentName>', 'Name of the component to add (must exist in @vtex-us-se/ui)')
+  .argument('<componentName>', 'Name of the component to add (must exist in @se-faststore/ui)')
   .option('-t, --target-dir <path>', "Consuming project's cms/faststore/ folder", 'cms/faststore')
   .option('-i, --components-index <path>', "Consuming project's custom-sections registry file", 'src/components/index.tsx')
   .option(
@@ -41,7 +41,7 @@ export const addCommand = new Command('add')
  * components live under a segment folder (dist/b2c/<Name>, dist/b2b/<Name>) — one level down
  * inside each of dist's immediate subdirectories. Not recursive beyond that: components aren't
  * nested more than one segment deep. Also returns that segment (e.g. "b2c"), needed to generate
- * a correct `@vtex-us-se/ui/<segment>` import for components that don't need a source copy.
+ * a correct `@se-faststore/ui/<segment>` import for components that don't need a source copy.
  */
 function findSchemaPath(distRoot: string, componentName: string): { path: string; segment?: string } | undefined {
   const direct = join(distRoot, componentName, `${componentName}.schema.jsonc`)
@@ -57,18 +57,18 @@ function findSchemaPath(distRoot: string, componentName: string): { path: string
 }
 
 /**
- * Resolves <ComponentName>.schema.jsonc from whichever @vtex-us-se/ui is installed in the
+ * Resolves <ComponentName>.schema.jsonc from whichever @se-faststore/ui is installed in the
  * CONSUMING project (resolved from cwd, not from this CLI's own node_modules) — that's the
  * version whose schema should actually be copied.
  */
 function resolveSchemaPath(componentName: string): { schemaPath: string; segment?: string } {
   let uiPackageJsonPath: string
   try {
-    uiPackageJsonPath = require.resolve('@vtex-us-se/ui/package.json', {
+    uiPackageJsonPath = require.resolve('@se-faststore/ui/package.json', {
       paths: [process.cwd()],
     })
   } catch {
-    throw new Error('@vtex-us-se/ui is not installed in this project. Run `pnpm add @vtex-us-se/ui` first.')
+    throw new Error('@se-faststore/ui is not installed in this project. Run `pnpm add @se-faststore/ui` first.')
   }
 
   const distRoot = join(dirname(uiPackageJsonPath), 'dist')
@@ -76,7 +76,7 @@ function resolveSchemaPath(componentName: string): { schemaPath: string; segment
   if (!found) {
     throw new Error(
       `No schema found for "${componentName}" under ${distRoot}. Check the component name — it must match ` +
-        'the component folder name under @vtex-us-se/ui/src exactly (case-sensitive).',
+        'the component folder name under @se-faststore/ui/src exactly (case-sensitive).',
     )
   }
   return { schemaPath: found.path, segment: found.segment }
@@ -189,7 +189,7 @@ function addComponent(componentName: string, options: AddOptions): void {
 
     const why =
       copyReason === 'resolvers'
-        ? `${componentName} touches @vtex-us-se/resolvers, so its full source (not just the schema) was copied into ` +
+        ? `${componentName} touches @se-faststore/resolvers, so its full source (not just the schema) was copied into ` +
           `${sourceDir} — this project's own GraphQL codegen can only see \`gql(...)\` calls with literal query text ` +
           "inside this project's own src/, not inside node_modules."
         : `${componentName} reads FastStore's page context or renders a native section, so its full source (not just ` +
@@ -197,14 +197,14 @@ function addComponent(componentName: string, options: AddOptions): void {
           '@faststore/core; inside node_modules it would get a separate copy whose contexts are never provided.'
     summary.push(
       `ℹ ${why} Re-run this command after upgrading ` +
-        '@vtex-us-se/ui/@vtex-us-se/components/@vtex-us-se/resolvers to pick up changes (it never overwrites ' +
+        '@se-faststore/ui/@se-faststore/components/@se-faststore/resolvers to pick up changes (it never overwrites ' +
         'existing files, so re-apply any local edits by hand, or delete the folder first to take the fresh copy).',
     )
 
     const importSpecifier = relativeImportSpecifier(componentsIndex, join(sourceDir, componentName))
     summary.push(registerInComponentsIndex(componentsIndex, componentName, importSpecifier))
   } else {
-    const importSpecifier = segment ? `@vtex-us-se/ui/${segment}` : '@vtex-us-se/ui'
+    const importSpecifier = segment ? `@se-faststore/ui/${segment}` : '@se-faststore/ui'
     summary.push(registerInComponentsIndex(componentsIndex, componentName, importSpecifier))
   }
 

@@ -1,4 +1,4 @@
-import type { SeHeroSectionBackgroundImage, SeHeroSectionCta } from '@vtex-us-se/components'
+import type { SeHeroSectionBackgroundImage, SeHeroSectionCta } from '@se-faststore/components'
 import styles from './SeHeroSection.module.scss'
 
 export interface SeHeroSectionProps {

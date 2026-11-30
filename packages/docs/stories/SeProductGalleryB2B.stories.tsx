@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-// Source-copy only, so not exported from @vtex-us-se/ui: imported from its source folder.
+// Source-copy only, so not exported from @se-faststore/ui: imported from its source folder.
 import { SeProductGalleryB2B } from '../../ui/src/b2b/SeProductGalleryB2B/SeProductGalleryB2B'
 import { signedIn, signedOut } from './b2bSession'
 

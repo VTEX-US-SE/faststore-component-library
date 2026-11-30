@@ -9,7 +9,7 @@ import {
   type PurchaseListActionResult,
   type PurchaseListVisibility,
   type usePurchaseLists,
-} from '@vtex-us-se/components/b2b'
+} from '@se-faststore/components/b2b'
 import styles from './SePurchaseLists.module.scss'
 
 type SePurchaseListDetailProps = {

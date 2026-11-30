@@ -5,7 +5,7 @@ import type {
   SeHeaderSearch,
   SeHeaderSearchSubmit,
   SeHeaderTopbar,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeHeader.module.scss'
 
 export interface SeHeaderProps {

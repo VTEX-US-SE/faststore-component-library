@@ -37,7 +37,7 @@ const MAX_ITEMS = 500
 const SKU_ID_PATTERN = /^[A-Za-z0-9_-]{1,40}$/
 const COUNTRY_PATTERN = /^[A-Za-z]{2,3}$/
 
-const LOG_PREFIX = '[@vtex-us-se/resolvers] skuAvailability:'
+const LOG_PREFIX = '[@se-faststore/resolvers] skuAvailability:'
 
 /**
  * Factory (config instead of importing the consuming project's discovery.config.js -- see

@@ -56,7 +56,7 @@ function readDirFilesFlat(dir: string): SourceFile[] {
 }
 
 /**
- * Whether this component's logic (in @vtex-us-se/components) touches @vtex-us-se/resolvers —
+ * Whether this component's logic (in @se-faststore/components) touches @se-faststore/resolvers —
  * the signal this CLI uses to decide a component needs full source-copy distribution instead
  * of a plain npm import. See docs/copy-paste-components.md (or packages/resolvers/README.md)
  * for why: a component whose hook calls `gql()` on a string that only exists inside
@@ -65,7 +65,7 @@ function readDirFilesFlat(dir: string): SourceFile[] {
  * inlined) to live inside the consumer's own src/, where codegen's static scan can see it.
  */
 function referencesResolversPackage(files: SourceFile[]): boolean {
-  return files.some((file) => file.content.includes('@vtex-us-se/resolvers'))
+  return files.some((file) => file.content.includes('@se-faststore/resolvers'))
 }
 
 /**
@@ -89,17 +89,17 @@ function escapeForTemplateLiteral(value: string): string {
 }
 
 /**
- * Resolves `@vtex-us-se/resolvers/<subpath>` from the CONSUMING project (from cwd) and returns
+ * Resolves `@se-faststore/resolvers/<subpath>` from the CONSUMING project (from cwd) and returns
  * every STRING-valued named export — those are query/mutation text constants; the resolver
  * factory itself and any type-only export won't be strings, and are left alone.
  */
 function resolveResolversStringExports(subpath: string): Record<string, string> {
   let modulePath: string
   try {
-    modulePath = require.resolve(`@vtex-us-se/resolvers/${subpath}`, { paths: [process.cwd()] })
+    modulePath = require.resolve(`@se-faststore/resolvers/${subpath}`, { paths: [process.cwd()] })
   } catch {
     throw new Error(
-      `Could not resolve '@vtex-us-se/resolvers/${subpath}' from this project. Run \`pnpm add @vtex-us-se/resolvers\` first.`,
+      `Could not resolve '@se-faststore/resolvers/${subpath}' from this project. Run \`pnpm add @se-faststore/resolvers\` first.`,
     )
   }
 
@@ -116,17 +116,17 @@ function resolveResolversStringExports(subpath: string): Record<string, string> 
 
 /**
  * Rewrites one copied file's imports so it works standing alone in the consuming project:
- * - `@vtex-us-se/components(/segment)` -> `./index` (the copied components-package barrel now
+ * - `@se-faststore/components(/segment)` -> `./index` (the copied components-package barrel now
  *   sits right next to this file).
- * - `@vtex-us-se/resolvers/<subpath>` named imports whose value is a query/mutation string are
+ * - `@se-faststore/resolvers/<subpath>` named imports whose value is a query/mutation string are
  *   inlined as a literal template string wherever they're passed to `gql(...)`, and dropped
  *   from the import; any other name from the same import is left importing from the package
  *   (there's currently no such case in this library, but it's handled rather than assumed away).
  */
 function rewriteImports(content: string): string {
-  let result = content.replace(/from\s+(['"])@vtex-us-se\/components(?:\/[A-Za-z0-9_-]+)?\1/g, "from './index'")
+  let result = content.replace(/from\s+(['"])@se-faststore\/components(?:\/[A-Za-z0-9_-]+)?\1/g, "from './index'")
 
-  const resolversImportRe = /import\s*\{([^}]+)\}\s*from\s*(['"])@vtex-us-se\/resolvers\/([A-Za-z0-9_-]+)\2\s*\n?/g
+  const resolversImportRe = /import\s*\{([^}]+)\}\s*from\s*(['"])@se-faststore\/resolvers\/([A-Za-z0-9_-]+)\2\s*\n?/g
 
   // Collected here rather than applied inside the .replace() callback below: reassigning the
   // outer `result` from inside a replacer callback doesn't stick -- String.prototype.replace
@@ -153,7 +153,7 @@ function rewriteImports(content: string): string {
     }
 
     if (remaining.length === 0) return ''
-    return `import { ${remaining.join(', ')} } from ${quote}@vtex-us-se/resolvers/${subpath}${quote}\n`
+    return `import { ${remaining.join(', ')} } from ${quote}@se-faststore/resolvers/${subpath}${quote}\n`
   })
 
   // Only the `gql(NAME)` call-site pattern is rewritten -- the one shape this library's own
@@ -174,7 +174,7 @@ export interface CopyComponentSourceResult {
 }
 
 /**
- * Names of the sibling @vtex-us-se/ui components a file imports by relative path
+ * Names of the sibling @se-faststore/ui components a file imports by relative path
  * (`from '../SeAddToPurchaseList/SeAddToPurchaseListButton'`) -- how one component reuses
  * another's UI, e.g. SeCheckStockAndPricing's "add all to a purchase list" button.
  */
@@ -184,7 +184,7 @@ function siblingComponentImports(content: string): string[] {
 
 /** Copies ONE component's own files (ui + components folders, flattened) into `destDir`. */
 function copyOwnFiles(componentName: string, destDir: string) {
-  const uiSrcRoot = resolvePackageSrcRoot('@vtex-us-se/ui')
+  const uiSrcRoot = resolvePackageSrcRoot('@se-faststore/ui')
   const uiFound = findComponentDir(uiSrcRoot, componentName)
   if (!uiFound) {
     throw new Error(`No source folder found for "${componentName}" under ${uiSrcRoot}.`)
@@ -195,14 +195,14 @@ function copyOwnFiles(componentName: string, destDir: string) {
   let componentsFiles: SourceFile[] = []
   let componentsSegment: string | undefined
   try {
-    const componentsSrcRoot = resolvePackageSrcRoot('@vtex-us-se/components')
+    const componentsSrcRoot = resolvePackageSrcRoot('@se-faststore/components')
     const componentsFound = findComponentDir(componentsSrcRoot, componentName)
     if (componentsFound) {
       componentsFiles = readDirFilesFlat(componentsFound.dir)
       componentsSegment = componentsFound.segment
     }
   } catch {
-    // @vtex-us-se/components not installed, or has no src/ -- fine, this component may not need it.
+    // @se-faststore/components not installed, or has no src/ -- fine, this component may not need it.
   }
 
   mkdirSync(destDir, { recursive: true })
@@ -227,8 +227,8 @@ function copyOwnFiles(componentName: string, destDir: string) {
 }
 
 /**
- * Copies a component's full source (from both @vtex-us-se/ui and, if present, the matching
- * folder in @vtex-us-se/components) into `destDir`, flattened into one directory, with
+ * Copies a component's full source (from both @se-faststore/ui and, if present, the matching
+ * folder in @se-faststore/components) into `destDir`, flattened into one directory, with
  * cross-package imports rewritten to work standing alone. Never overwrites a file that already
  * exists at the destination (returns it in `skipped` instead) -- this can run again safely
  * after a manual edit.
@@ -275,7 +275,7 @@ export type SourceCopyReason = 'resolvers' | 'core-runtime'
 export function sourceCopyReason(componentName: string): SourceCopyReason | undefined {
   let componentsSrcRoot: string
   try {
-    componentsSrcRoot = resolvePackageSrcRoot('@vtex-us-se/components')
+    componentsSrcRoot = resolvePackageSrcRoot('@se-faststore/components')
   } catch {
     return undefined
   }

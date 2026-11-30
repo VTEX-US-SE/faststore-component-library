@@ -1,6 +1,6 @@
 import type { CSSProperties } from 'react'
-import { filterItemsWithImage } from '@vtex-us-se/components'
-import type { SeProductImageGridColumns, SeProductImageGridItem } from '@vtex-us-se/components'
+import { filterItemsWithImage } from '@se-faststore/components'
+import type { SeProductImageGridColumns, SeProductImageGridItem } from '@se-faststore/components'
 import styles from './SeProductImageGrid.module.scss'
 
 export interface SeProductImageGridProps {

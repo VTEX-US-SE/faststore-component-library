@@ -5,7 +5,7 @@ import {
   useNavbarHamburgerTrigger,
   type MegaMenuItem,
   type MegaMenuLogo,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeMegaMenu.module.scss'
 import { SeMegaMenuDesktop } from './SeMegaMenuDesktop'
 import { SeMegaMenuMobile } from './SeMegaMenuMobile'

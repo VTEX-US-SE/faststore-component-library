@@ -1,12 +1,12 @@
 import type { CSSProperties } from 'react'
 import { Icon } from '@faststore/ui'
-import { filterItemsWithImage } from '@vtex-us-se/components'
+import { filterItemsWithImage } from '@se-faststore/components'
 import type {
   SeEditorialSplitAspectRatio,
   SeEditorialSplitCaptionPosition,
   SeEditorialSplitColumns,
   SeEditorialSplitItem,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeEditorialSplit.module.scss'
 
 export interface SeEditorialSplitProps {

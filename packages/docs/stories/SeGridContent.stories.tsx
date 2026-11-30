@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeGridContent } from '@vtex-us-se/ui'
-import type { SeGridContentItem } from '@vtex-us-se/components'
+import { SeGridContent } from '@se-faststore/ui'
+import type { SeGridContentItem } from '@se-faststore/components'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const PLACEHOLDER_IMAGE = (seed: string) => `https://placehold.co/640x800?text=${seed}`

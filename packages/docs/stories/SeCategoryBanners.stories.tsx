@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeCategoryBanners } from '@vtex-us-se/ui/b2b'
+import { SeCategoryBanners } from '@se-faststore/ui/b2b'
 
 // Storybook-only placeholder fixtures — not real client asset URLs.
 const banner = (text: string, color: string) => `https://placehold.co/600x300/${color}/${color}?text=${text}`

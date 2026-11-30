@@ -24,25 +24,25 @@ importers:
         specifier: ^12.1.0
         version: 12.1.0
     devDependencies:
+      '@se-faststore/config':
+        specifier: workspace:*
+        version: link:../config
+      '@se-faststore/resolvers':
+        specifier: workspace:*
+        version: link:../resolvers
+      '@se-faststore/ui':
+        specifier: workspace:*
+        version: link:../ui
       '@types/node':
         specifier: ^22.7.0
         version: 22.20.1
-      '@vtex-us-se/config':
-        specifier: workspace:*
-        version: link:../config
-      '@vtex-us-se/resolvers':
-        specifier: workspace:*
-        version: link:../resolvers
-      '@vtex-us-se/ui':
-        specifier: workspace:*
-        version: link:../ui
       typescript:
         specifier: ^5.6.0
         version: 5.9.3
 
   packages/components:
     dependencies:
-      '@vtex-us-se/resolvers':
+      '@se-faststore/resolvers':
         specifier: workspace:*
         version: link:../resolvers
       react:
@@ -54,16 +54,16 @@ importers:
     devDependencies:
       '@faststore/core':
         specifier: ^4.4.0
-        version: 4.7.0(@opentelemetry/api@1.9.1)(@parcel/watcher@2.6.0)(@types/node@22.20.1)(graphql@16.11.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.110.3(postcss@8.5.26))(yjs@13.6.32)
+        version: 4.7.0(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@parcel/watcher@2.6.0)(@types/node@22.20.1)(graphql@16.11.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.110.3(postcss@8.5.26))(yjs@13.6.32)
+      '@se-faststore/config':
+        specifier: workspace:*
+        version: link:../config
       '@types/react':
         specifier: ^18.3.0
         version: 18.3.31
       '@types/sanitize-html':
         specifier: ^2.13.0
         version: 2.16.1
-      '@vtex-us-se/config':
-        specifier: workspace:*
-        version: link:../config
       typescript:
         specifier: ^5.6.0
         version: 5.9.3
@@ -97,10 +97,10 @@ importers:
       '@faststore/ui':
         specifier: ^3.99.4
         version: 3.99.4(@faststore/components@3.99.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
-      '@vtex-us-se/components':
+      '@se-faststore/components':
         specifier: workspace:*
         version: link:../components
-      '@vtex-us-se/ui':
+      '@se-faststore/ui':
         specifier: workspace:*
         version: link:../ui
       react:
@@ -110,6 +110,9 @@ importers:
         specifier: ^18.3.0
         version: 18.3.1(react@18.3.1)
     devDependencies:
+      '@se-faststore/config':
+        specifier: workspace:*
+        version: link:../config
       '@storybook/addon-essentials':
         specifier: ^8.4.0
         version: 8.6.14(@types/react@18.3.31)(storybook@8.6.18(prettier@3.9.6))
@@ -119,9 +122,6 @@ importers:
       '@storybook/react-vite':
         specifier: ^8.4.0
         version: 8.6.18(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(rollup@4.63.1)(storybook@8.6.18(prettier@3.9.6))(typescript@5.9.3)(vite@5.4.21(@types/node@22.20.1)(sass@1.103.1)(terser@5.51.2))
-      '@vtex-us-se/config':
-        specifier: workspace:*
-        version: link:../config
       include-media:
         specifier: ^1.4.10
         version: 1.4.10
@@ -140,12 +140,12 @@ importers:
 
   packages/resolvers:
     devDependencies:
+      '@se-faststore/config':
+        specifier: workspace:*
+        version: link:../config
       '@types/node':
         specifier: ^22.7.0
         version: 22.20.1
-      '@vtex-us-se/config':
-        specifier: workspace:*
-        version: link:../config
       copyfiles:
         specifier: ^2.4.1
         version: 2.4.1
@@ -158,7 +158,7 @@ importers:
 
   packages/ui:
     dependencies:
-      '@vtex-us-se/components':
+      '@se-faststore/components':
         specifier: workspace:*
         version: link:../components
       react:
@@ -171,12 +171,12 @@ importers:
       '@faststore/ui':
         specifier: ^3.99.4
         version: 3.99.4(@faststore/components@3.99.4(react-dom@18.3.1(react@18.3.1))(react@18.3.1))(react-dom@18.3.1(react@18.3.1))(react@18.3.1)
+      '@se-faststore/config':
+        specifier: workspace:*
+        version: link:../config
       '@types/react':
         specifier: ^18.3.0
         version: 18.3.31
-      '@vtex-us-se/config':
-        specifier: workspace:*
-        version: link:../config
       copyfiles:
         specifier: ^2.4.1
         version: 2.4.1
@@ -6242,7 +6242,7 @@ snapshots:
       - webpack
       - yjs
 
-  '@faststore/core@4.7.0(@opentelemetry/api@1.9.1)(@parcel/watcher@2.6.0)(@types/node@22.20.1)(graphql@16.11.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.110.3(postcss@8.5.26))(yjs@13.6.32)':
+  '@faststore/core@4.7.0(@babel/core@7.29.7)(@opentelemetry/api@1.9.1)(@parcel/watcher@2.6.0)(@types/node@22.20.1)(graphql@16.11.0)(react-dom@18.3.1(react@18.3.1))(react@18.3.1)(typescript@5.9.3)(webpack@5.110.3(postcss@8.5.26))(yjs@13.6.32)':
     dependencies:
       '@antfu/ni': 0.21.12
       '@envelop/core': 5.6.0

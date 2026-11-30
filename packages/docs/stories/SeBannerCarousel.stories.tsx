@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeBannerCarousel } from '@vtex-us-se/ui'
+import { SeBannerCarousel } from '@se-faststore/ui'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const SLIDE_ONE = {

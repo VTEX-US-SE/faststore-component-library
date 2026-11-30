@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeValuePropCards } from '@vtex-us-se/ui'
-import type { SeValuePropCardsItem } from '@vtex-us-se/components'
+import { SeValuePropCards } from '@se-faststore/ui'
+import type { SeValuePropCardsItem } from '@se-faststore/components'
 
 // Storybook-only placeholder fixture — not a real asset URL.
 const PLACEHOLDER_ICON = 'https://placehold.co/32x32'

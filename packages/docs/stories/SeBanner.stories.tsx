@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeBanner } from '@vtex-us-se/ui'
-import { MobileOverlayTextPosition, OverlayTextPos, TextAlignment, TextPosition } from '@vtex-us-se/components'
+import { SeBanner } from '@se-faststore/ui'
+import { MobileOverlayTextPosition, OverlayTextPos, TextAlignment, TextPosition } from '@se-faststore/components'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const PLACEHOLDER_IMAGE = { src: 'https://placehold.co/1440x464', alt: 'Placeholder banner image' }

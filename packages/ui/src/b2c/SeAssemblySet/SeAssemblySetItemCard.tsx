@@ -1,5 +1,5 @@
-import { isInStock } from '@vtex-us-se/components'
-import type { AssemblyItem, QuantityChangeHandler } from '@vtex-us-se/components'
+import { isInStock } from '@se-faststore/components'
+import type { AssemblyItem, QuantityChangeHandler } from '@se-faststore/components'
 import { SeAssemblySetStepper } from './SeAssemblySetStepper'
 import styles from './SeAssemblySet.module.scss'
 

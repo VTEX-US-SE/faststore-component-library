@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef, useState, type DragEvent } from 'react'
-import { stockCsvTemplateHref, type StockImportReport } from '@vtex-us-se/components/b2b'
+import { stockCsvTemplateHref, type StockImportReport } from '@se-faststore/components/b2b'
 import styles from './SeStockImportModal.module.scss'
 
 type SeStockImportModalProps = {

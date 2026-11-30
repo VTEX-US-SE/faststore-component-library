@@ -43,7 +43,7 @@ const PENDING_APPROVAL_STATUSES = ['waiting-for-authorization']
 /** Buyer Portal unit ids are UUID-ish; anything else never reaches the URL path. */
 const UNIT_ID_PATTERN = /^[A-Za-z0-9-]{1,64}$/
 
-const LOG_PREFIX = '[@vtex-us-se/resolvers] dashboards:'
+const LOG_PREFIX = '[@se-faststore/resolvers] dashboards:'
 
 interface LowStockResponse {
   lowStockCount?: number

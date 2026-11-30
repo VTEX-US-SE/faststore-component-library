@@ -40,7 +40,7 @@ const MAX_ADDRESSES = 50
 
 const AD_FIELDS = 'id,addressType,isActive,country,state,city,neighborhood,street,postalCode'
 
-const LOG_PREFIX = '[@vtex-us-se/resolvers] shopperAddresses:'
+const LOG_PREFIX = '[@se-faststore/resolvers] shopperAddresses:'
 
 /** Session namespace values arrive either already parsed or as a JSON string. */
 function sessionValue<T>(entry: SessionValue<T> | undefined): T | undefined {

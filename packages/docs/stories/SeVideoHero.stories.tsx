@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeVideoHero } from '@vtex-us-se/ui'
+import { SeVideoHero } from '@se-faststore/ui'
 
 // Storybook-only placeholder fixtures — not real VTEX/Thumbor asset URLs.
 const PLACEHOLDER_POSTER = 'https://placehold.co/1440x810/555/fff?text=Poster'

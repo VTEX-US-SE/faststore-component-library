@@ -1,5 +1,5 @@
 import { createContext, useContext, useMemo, useState } from 'react'
-import { productGalleryWithCard, useB2bListingCard, type B2bListingProduct } from '@vtex-us-se/components/product-gallery-b2b'
+import { productGalleryWithCard, useB2bListingCard, type B2bListingProduct } from '@se-faststore/components/product-gallery-b2b'
 import { SeSkuMatrixDrawer } from './SeSkuMatrixDrawer'
 import styles from './SeProductGalleryB2B.module.scss'
 

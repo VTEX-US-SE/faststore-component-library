@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeHeader } from '@vtex-us-se/ui'
+import { SeHeader } from '@se-faststore/ui'
 
 // Storybook-only placeholder fixture — not a real client asset URL.
 const PLACEHOLDER_LOGO = 'https://placehold.co/180x44?text=Logo'

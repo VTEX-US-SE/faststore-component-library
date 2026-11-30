@@ -1,8 +1,8 @@
 {
-  "name": "@vtex-us-se/docs",
+  "name": "@se-faststore/docs",
   "version": "0.0.16",
   "private": true,
-  "description": "Storybook — living documentation of the components that exist in @vtex-us-se/components and @vtex-us-se/ui.",
+  "description": "Storybook — living documentation of the components that exist in @se-faststore/components and @se-faststore/ui.",
   "scripts": {
     "dev": "storybook dev -p 6006",
     "build": "storybook build",
@@ -10,8 +10,8 @@
     "test": "echo \"no tests yet\""
   },
   "dependencies": {
-    "@vtex-us-se/components": "workspace:*",
-    "@vtex-us-se/ui": "workspace:*",
+    "@se-faststore/components": "workspace:*",
+    "@se-faststore/ui": "workspace:*",
     "@faststore/ui": "^3.99.4",
     "@faststore/components": "^3.99.4",
     "@faststore/core": "^4.4.0",
@@ -19,7 +19,7 @@
     "react-dom": "^18.3.0"
   },
   "devDependencies": {
-    "@vtex-us-se/config": "workspace:*",
+    "@se-faststore/config": "workspace:*",
     "@storybook/addon-essentials": "^8.4.0",
     "@storybook/react": "^8.4.0",
     "@storybook/react-vite": "^8.4.0",

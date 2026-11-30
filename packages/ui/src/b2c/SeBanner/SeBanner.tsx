@@ -11,7 +11,7 @@ import {
   type OverlayTextPos,
   type TextAlignment,
   type TextPosition,
-} from '@vtex-us-se/components'
+} from '@se-faststore/components'
 import styles from './SeBanner.module.scss'
 import { SeBannerImage } from './SeBannerImage'
 import { SeBannerHeader } from './SeBannerHeader'

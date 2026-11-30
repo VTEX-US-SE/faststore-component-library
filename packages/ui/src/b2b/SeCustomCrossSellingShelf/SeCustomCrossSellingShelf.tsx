@@ -1,5 +1,5 @@
-import { useCrossSellingShelfOverride } from '@vtex-us-se/components/b2b'
-import type { SeProductSummary } from '@vtex-us-se/components/b2b'
+import { useCrossSellingShelfOverride } from '@se-faststore/components/b2b'
+import type { SeProductSummary } from '@se-faststore/components/b2b'
 import { SeCustomProductCard } from '../SeCustomProductCard/SeCustomProductCard'
 import styles from './SeCustomCrossSellingShelf.module.scss'
 

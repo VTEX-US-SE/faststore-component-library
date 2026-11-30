@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { gql } from '@faststore/core/api'
 import { useCart_unstable, useLazyQuery_unstable, useQuery_unstable, useSession_unstable } from '@faststore/core/experimental'
-import { ASSEMBLY_SET_QUERY, SE_ADD_COMPOSED_SET_MUTATION } from '@vtex-us-se/resolvers/b2c'
+import { ASSEMBLY_SET_QUERY, SE_ADD_COMPOSED_SET_MUTATION } from '@se-faststore/resolvers/b2c'
 import { bestOffer, groupTotal, initialQuantities, isGroupSatisfied, MAX_QTY, setSelection } from './assemblySetUtils'
 import type { AddedSet, AssemblyGroup, AssemblyProduct } from './types'
 

@@ -1,5 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/react-vite'
-import { SeRequestToBuy } from '@vtex-us-se/ui/b2b'
+import { SeRequestToBuy } from '@se-faststore/ui/b2b'
 
 // Storybook mocks the mutation: any submission succeeds, except a company name of "fail".
 const meta: Meta<typeof SeRequestToBuy> = {

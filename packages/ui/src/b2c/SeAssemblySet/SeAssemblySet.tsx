@@ -1,4 +1,4 @@
-import { useAssemblySet } from '@vtex-us-se/components'
+import { useAssemblySet } from '@se-faststore/components'
 import { SeAssemblySetGroup } from './SeAssemblySetGroup'
 import { SeAssemblySetModal } from './SeAssemblySetModal'
 import { SeAssemblySetSkeleton } from './SeAssemblySetSkeleton'

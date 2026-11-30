@@ -12,7 +12,6 @@ jobs:
     if: "!contains(github.event.head_commit.message, '[skip ci]')"
     permissions:
       contents: write
-      packages: write
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -27,8 +26,8 @@ jobs:
         with:
           node-version: 20
           cache: pnpm
-          registry-url: https://npm.pkg.github.com
-          scope: '@vtex-us-se'
+          registry-url: https://registry.npmjs.org
+          scope: '@se-faststore'
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
@@ -45,7 +44,10 @@ jobs:
       # internal library. If there are no pending changesets, this is a no-op.
       - name: Version and publish
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          # Public npm (npmjs.com), org @se-faststore. NPM_TOKEN is a granular access token with
+          # read-write on the @se-faststore packages, stored as a repo secret. It expires, so it
+          # needs rotating; once every package exists on npm, trusted publishing (OIDC) can replace it.
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
         run: |
           pnpm version-packages
 
