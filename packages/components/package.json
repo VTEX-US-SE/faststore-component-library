@@ -9,6 +9,17 @@
     "directory": "packages/components"
   },
   "homepage": "https://github.com/VTEX-US-SE/faststore-component-library/tree/main/packages/components#readme",
+  "bugs": {
+    "url": "https://github.com/VTEX-US-SE/faststore-component-library/issues"
+  },
+  "keywords": [
+    "faststore",
+    "vtex",
+    "react",
+    "hooks",
+    "b2b",
+    "accessibility"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {

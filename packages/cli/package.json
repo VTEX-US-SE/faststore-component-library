@@ -9,6 +9,16 @@
     "directory": "packages/cli"
   },
   "homepage": "https://github.com/VTEX-US-SE/faststore-component-library/tree/main/packages/cli#readme",
+  "bugs": {
+    "url": "https://github.com/VTEX-US-SE/faststore-component-library/issues"
+  },
+  "keywords": [
+    "faststore",
+    "vtex",
+    "cli",
+    "scaffolding",
+    "graphql"
+  ],
   "bin": {
     "se-components": "./bin/se-components.js"
   },
