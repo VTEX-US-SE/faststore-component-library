@@ -9,6 +9,16 @@
     "directory": "packages/resolvers"
   },
   "homepage": "https://github.com/VTEX-US-SE/faststore-component-library/tree/main/packages/resolvers#readme",
+  "bugs": {
+    "url": "https://github.com/VTEX-US-SE/faststore-component-library/issues"
+  },
+  "keywords": [
+    "faststore",
+    "vtex",
+    "graphql",
+    "resolvers",
+    "b2b"
+  ],
   "main": "./dist/index.js",
   "types": "./dist/index.d.ts",
   "exports": {
