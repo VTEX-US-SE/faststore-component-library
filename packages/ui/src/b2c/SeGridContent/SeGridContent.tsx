@@ -42,7 +42,7 @@ export function SeGridContent({
       <div className={styles.container}>
         <div className={styles.grid}>
           {items.map((item, idx) => (
-            <article key={item.href ?? `${item.title}-${idx}`} className={styles.card}>
+            <article key={`${item.href ?? item.title}-${idx}`} className={styles.card}>
               {item.image &&
                 (item.href ? (
                   <a href={item.href} className={styles.mediaLink} tabIndex={-1} aria-hidden>

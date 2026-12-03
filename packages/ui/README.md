@@ -90,6 +90,10 @@ never pulls in B2B-only dependencies (`@faststore/core`, in particular) just by 
   `import` from this package will render but never actually fetch data. See
   [`SeAssemblySet.tsx`](src/b2c/SeAssemblySet/SeAssemblySet.tsx) and
   [`SeAssemblySet.schema.jsonc`](src/b2c/SeAssemblySet/SeAssemblySet.schema.jsonc).
+  Every fixed string (summary, stepper, out-of-stock, confirmation modal, screen-reader labels)
+  is a `labels` prop / CMS field; anything left empty stays in English. A store that already
+  copied the component keeps its old copy: delete `src/components/sections/SeAssemblySet` and
+  re-run `add` to pick this up.
 
 - **`SeMegaMenu`** — desktop hover mega menu + mobile drawer navigation, up to 3 levels of
   categories. Ported from `fs-mega-menu`. No GraphQL — safe to `import` directly, or add via
