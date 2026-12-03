@@ -32,3 +32,14 @@ export const TextLogoNoTopbar: Story = {
     account: { loginLabel: 'LOGIN', showAvatar: false },
   },
 }
+
+/** Only the top bar: no logo, search or account props, so the main row isn't rendered at all —
+ * the setup for stacking it above FastStore's native Navbar. */
+export const TopbarOnly: Story = {
+  args: {
+    topbar: {
+      leftText: 'Free shipping over $99 · 60-day returns',
+      rightItems: [{ label: 'My account', href: '#account' }],
+    },
+  },
+}
