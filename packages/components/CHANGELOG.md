@@ -1,5 +1,13 @@
 # @vtex-us-se/components
 
+## 0.12.1
+
+### Patch Changes
+
+- 7452803: Add `keywords` and `bugs` to package.json, so the packages are easier to find on npm and their pages link to the issue tracker. No code changes.
+- Updated dependencies [7452803]
+  - @se-faststore/resolvers@0.6.1
+
 ## 0.12.0
 
 ### Minor Changes

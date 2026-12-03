@@ -1,5 +1,11 @@
 # @vtex-us-se/cli
 
+## 9.0.1
+
+### Patch Changes
+
+- 7452803: Add `keywords` and `bugs` to package.json, so the packages are easier to find on npm and their pages link to the issue tracker. No code changes.
+
 ## 9.0.0
 
 ### Major Changes
