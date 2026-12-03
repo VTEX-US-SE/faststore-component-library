@@ -165,7 +165,8 @@ never pulls in B2B-only dependencies (`@faststore/core`, in particular) just by 
 
 - **`SeHeader`** — static site header: optional topbar, logo, search form (`onSearch` callback or
   `search.action` GET URL) and account/login area. Ported from `faststore-usb2b5c`; every block
-  renders only if its props are given. No GraphQL.
+  renders only if its props are given. Give it only `topbar` to stack a promo/utility bar above
+  FastStore's native Navbar (which keeps search, account and the cart). No GraphQL.
 
 - **`SeValuePropCards`** — responsive grid of value-proposition cards (icon, title, text,
   optional CTA) with optional per-card `languagesToShow`/`clustersToShow` filtering driven by
