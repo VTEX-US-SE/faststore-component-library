@@ -1,6 +1,6 @@
 {
   "name": "@se-faststore/cli",
-  "version": "9.0.0",
+  "version": "9.0.1",
   "description": "Internal CLI: `se-components add <ComponentName>` copies a @se-faststore/ui component's .schema.jsonc into cms/faststore/, and `se-components add-resolver <operationName>` copies a @se-faststore/resolvers GraphQL operation (typeDef + client query) into the FastStore project that consumes it.",
   "license": "MIT",
   "repository": {
