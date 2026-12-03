@@ -1,5 +1,24 @@
 # @vtex-us-se/ui
 
+## 0.13.0
+
+### Minor Changes
+
+- 86730b4: - `SeAssemblySet`: new optional `labels` prop and CMS field for every string that was hardcoded in English
+  ("Customize your {name}", "Customization Details", "Quantity of Customized Sets", out-of-stock, the
+  confirmation modal, and screen-reader labels). Anything left empty keeps the English default, so existing
+  stores render the same.
+  - `SeGridContent`, `SeCardsCarousel`, `SeMegaMenu`: list keys now include the index, so cards or menu items
+    that share a link or label no longer trigger React's duplicate-key warning (and can't be dropped or duplicated
+    on re-render).
+
+### Patch Changes
+
+- ece6e38: `SeHeader` no longer renders an empty search box when `search` has no placeholder, action or
+  categories (and no `onSearch` is passed), and skips its whole main row when it has no logo, search
+  or account. Matches the documented "every block renders only if its props are given" — a
+  topbar-only `SeHeader` can now sit above FastStore's native Navbar without a duplicate search bar.
+
 ## 0.12.0
 
 ### Minor Changes
