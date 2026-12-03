@@ -70,7 +70,7 @@ export const SeMegaMenuMobile = forwardRef<HTMLDivElement, SeMegaMenuMobileProps
             {activePanel === 'main' && (
               <div data-fs-mega-menu-mobile-main-menu>
                 {menuItems.map((menuItem, index) => (
-                  <div key={menuItem.text} className={styles.mobileMenuItem}>
+                  <div key={`${menuItem.text}-${index}`} className={styles.mobileMenuItem}>
                     <Link variant="display" href={menuItem.url} className={styles.mobileMenuItemLink}>
                       {menuItem.text}
                     </Link>
@@ -100,7 +100,7 @@ export const SeMegaMenuMobile = forwardRef<HTMLDivElement, SeMegaMenuMobileProps
                 </button>
                 <div>
                   {l1MenuItem.level1?.map((category, idx) => (
-                    <div key={category.text} className={styles.mobileCategoryRow} data-fs-mega-menu-mobile-l1-category>
+                    <div key={`${category.text}-${idx}`} className={styles.mobileCategoryRow} data-fs-mega-menu-mobile-l1-category>
                       <Link variant="display" href={category.url} className={styles.mobileCategoryLink}>
                         {category.text}
                       </Link>
@@ -131,7 +131,7 @@ export const SeMegaMenuMobile = forwardRef<HTMLDivElement, SeMegaMenuMobileProps
                 </button>
                 <div className={styles.mobileLeafList} data-fs-mega-menu-mobile-l2-category>
                   {l2Category.level2?.map((sub, idx) => (
-                    <div className={styles.mobileCategoryRow} key={sub.text}>
+                    <div className={styles.mobileCategoryRow} key={`${sub.text}-${idx}`}>
                       <Link variant="display" href={sub.url} className={styles.mobileCategoryLink}>
                         {sub.text}
                       </Link>
@@ -161,8 +161,8 @@ export const SeMegaMenuMobile = forwardRef<HTMLDivElement, SeMegaMenuMobileProps
                   &larr; {l3Category.text}
                 </button>
                 <div className={styles.mobileLeafList}>
-                  {l3Category.level3?.map((subItem) => (
-                    <div className={styles.mobileCategoryRow} key={subItem.text}>
+                  {l3Category.level3?.map((subItem, idx) => (
+                    <div className={styles.mobileCategoryRow} key={`${subItem.text}-${idx}`}>
                       <Link variant="display" href={subItem.url} className={styles.mobileCategoryLink}>
                         {subItem.text}
                       </Link>

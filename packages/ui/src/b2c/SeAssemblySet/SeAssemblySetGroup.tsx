@@ -2,6 +2,7 @@ import { expandTokens, groupTotal } from '@se-faststore/components'
 import type { AssemblyGroup, QuantityChangeHandler } from '@se-faststore/components'
 import { SeAssemblySetItemCard } from './SeAssemblySetItemCard'
 import styles from './SeAssemblySet.module.scss'
+import { DEFAULT_SE_ASSEMBLY_SET_LABELS, fillLabel, type SeAssemblySetLabels } from './labels'
 
 export interface SeAssemblySetGroupProps {
   group: AssemblyGroup
@@ -9,6 +10,7 @@ export interface SeAssemblySetGroupProps {
   headline?: string
   hint?: string
   completeHint?: string
+  labels?: Required<SeAssemblySetLabels>
   onChange: QuantityChangeHandler
 }
 
@@ -16,7 +18,15 @@ export interface SeAssemblySetGroupProps {
  * One independent min/max gate from the catalog composition: headline, progress bar and
  * the grid of eligible children.
  */
-export function SeAssemblySetGroup({ group, quantities, headline, hint, completeHint, onChange }: SeAssemblySetGroupProps) {
+export function SeAssemblySetGroup({
+  group,
+  quantities,
+  headline,
+  hint,
+  completeHint,
+  labels = DEFAULT_SE_ASSEMBLY_SET_LABELS,
+  onChange,
+}: SeAssemblySetGroupProps) {
   const total = groupTotal(group, quantities)
   const remaining = group.maxQuantity - total
   const complete = group.maxQuantity > 0 && total >= group.maxQuantity
@@ -35,7 +45,7 @@ export function SeAssemblySetGroup({ group, quantities, headline, hint, complete
             aria-valuenow={total}
             aria-valuemin={0}
             aria-valuemax={group.maxQuantity}
-            aria-label={`${total} of ${group.maxQuantity} selected`}
+            aria-label={fillLabel(labels.progress, { selected: total, max: group.maxQuantity })}
           >
             <span
               className={styles.setGroup__progressFill}
@@ -57,6 +67,7 @@ export function SeAssemblySetGroup({ group, quantities, headline, hint, complete
           <SeAssemblySetItemCard
             key={item.skuId}
             item={item}
+            labels={labels}
             quantity={quantities[item.skuId] ?? 0}
             groupRemaining={remaining}
             onChange={onChange}

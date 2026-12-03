@@ -18,13 +18,13 @@ export function SeCardsCarousel(props: SeCardsCarouselProps) {
     <section className={[styles.section, className].filter(Boolean).join(' ')}>
       <h2 className={styles.heading}>{title}</h2>
       <div className={isCentered ? styles.centered : styles.carousel}>
-        {banners.map((banner) => {
+        {banners.map((banner, index) => {
           const { image, title: cardTitle, description, button, link } = banner
 
           return (
             <div
               className={styles.card}
-              key={cardTitle}
+              key={`${cardTitle}-${index}`}
               style={{ backgroundImage: `url(${image})` }}
             >
               <div className={styles.cardContent}>

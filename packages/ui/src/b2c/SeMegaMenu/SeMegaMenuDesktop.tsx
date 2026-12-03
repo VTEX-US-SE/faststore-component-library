@@ -35,7 +35,7 @@ export const SeMegaMenuDesktop = forwardRef<HTMLElement, SeMegaMenuDesktopProps>
             const activeColumn = menuItem.level1?.[hoveredSub]
             return (
               <li
-                key={menuItem.text}
+                key={`${menuItem.text}-${index}`}
                 className={styles.menuItem}
                 onMouseEnter={() => onCategoryHover(index)}
                 onMouseLeave={onCategoryLeave}
@@ -50,7 +50,7 @@ export const SeMegaMenuDesktop = forwardRef<HTMLElement, SeMegaMenuDesktopProps>
                     <div className={styles.level1}>
                       {menuItem.level1.map((category, idx) => (
                         <Link
-                          key={category.text}
+                          key={`${category.text}-${idx}`}
                           variant="display"
                           href={category.url}
                           className={[styles.mainCategory, hoveredSub === idx ? styles.active : '']
@@ -66,8 +66,8 @@ export const SeMegaMenuDesktop = forwardRef<HTMLElement, SeMegaMenuDesktopProps>
 
                     {!!activeColumn?.level2?.length && (
                       <div className={styles.subCategoriesAndItems} data-fs-mega-menu-main-category-hovered>
-                        {activeColumn.level2.map((sub) => (
-                          <div key={sub.text} className={styles.subCategoryColumn}>
+                        {activeColumn.level2.map((sub, subIdx) => (
+                          <div key={`${sub.text}-${subIdx}`} className={styles.subCategoryColumn}>
                             <div className={styles.subCategoryHeading}>
                               <Link variant="display" href={sub.url} className={styles.subCategoryHeadingLink}>
                                 {sub.text}
@@ -75,9 +75,9 @@ export const SeMegaMenuDesktop = forwardRef<HTMLElement, SeMegaMenuDesktopProps>
                             </div>
                             {!!sub.level3?.length && (
                               <div className={styles.level3}>
-                                {sub.level3.map((item) => (
+                                {sub.level3.map((item, itemIdx) => (
                                   <Link
-                                    key={item.text}
+                                    key={`${item.text}-${itemIdx}`}
                                     variant="display"
                                     href={item.url}
                                     className={styles.subCategoryItem}

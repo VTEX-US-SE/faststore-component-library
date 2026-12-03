@@ -42,6 +42,30 @@
       "title": "Checkout URL",
       "description": "Where the confirmation modal's Checkout action sends the shopper",
       "default": "/checkout"
+    },
+    "labels": {
+      "type": "object",
+      "title": "Labels",
+      "description": "Fixed UI strings. Leave a field empty to keep the English default.",
+      "properties": {
+        "subtitle": {"type": "string", "title": "Subtitle under the product name", "default": "Customize your {name}", "description": "{name} = product name."},
+        "summaryTitle": {"type": "string", "title": "Summary title", "default": "Customization Details"},
+        "total": {"type": "string", "title": "Total label", "default": "Total"},
+        "setsQuantity": {"type": "string", "title": "Sets quantity label", "default": "Quantity of Customized Sets"},
+        "fewerSets": {"type": "string", "title": "Fewer sets button (screen readers)", "default": "Fewer sets"},
+        "moreSets": {"type": "string", "title": "More sets button (screen readers)", "default": "More sets"},
+        "adding": {"type": "string", "title": "Button text while adding", "default": "Adding…"},
+        "error": {"type": "string", "title": "Error message", "default": "Something went wrong. Please try again."},
+        "outOfStock": {"type": "string", "title": "Out of stock label", "default": "Out of Stock"},
+        "removeOne": {"type": "string", "title": "Remove one item (screen readers)", "default": "Remove one {name}", "description": "{name} = item name."},
+        "addOne": {"type": "string", "title": "Add one item (screen readers)", "default": "Add one {name}", "description": "{name} = item name."},
+        "progress": {"type": "string", "title": "Progress bar label (screen readers)", "default": "{selected} of {max} selected", "description": "{selected} and {max} are replaced."},
+        "modalTitle": {"type": "string", "title": "Confirmation title", "default": "Added to cart"},
+        "close": {"type": "string", "title": "Close button (screen readers)", "default": "Close"},
+        "cartTotal": {"type": "string", "title": "Cart total label", "default": "Cart total"},
+        "keepCustomizing": {"type": "string", "title": "Keep customizing button", "default": "Keep customizing"},
+        "checkout": {"type": "string", "title": "Checkout button", "default": "Checkout"}
+      }
     }
   }
 }

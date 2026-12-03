@@ -24,3 +24,32 @@ export const Default: Story = {
     ctaLabel: 'Add to cart',
   },
 }
+
+/** Every fixed string translated through `labels` (any field left out stays in English). */
+export const TranslatedLabels: Story = {
+  args: {
+    skuId: 'storybook-parent-sku',
+    hint: 'Elige de {min} a {max} ({selected} elegidos)',
+    completeHint: '¡Listo!',
+    ctaLabel: 'Agregar al carrito',
+    labels: {
+      subtitle: 'Arma tu {name}',
+      summaryTitle: 'Resumen',
+      total: 'Total',
+      setsQuantity: 'Cantidad de kits',
+      fewerSets: 'Menos kits',
+      moreSets: 'Más kits',
+      adding: 'Agregando…',
+      error: 'Algo salió mal. Intenta de nuevo.',
+      outOfStock: 'Agotado',
+      removeOne: 'Quitar un {name}',
+      addOne: 'Agregar un {name}',
+      progress: '{selected} de {max} elegidos',
+      modalTitle: 'Agregado al carrito',
+      close: 'Cerrar',
+      cartTotal: 'Total del carrito',
+      keepCustomizing: 'Seguir armando',
+      checkout: 'Ir a pagar',
+    },
+  },
+}

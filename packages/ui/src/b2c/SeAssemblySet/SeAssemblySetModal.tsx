@@ -1,5 +1,6 @@
 import { Icon } from '@faststore/ui'
 import styles from './SeAssemblySet.module.scss'
+import { DEFAULT_SE_ASSEMBLY_SET_LABELS, type SeAssemblySetLabels } from './labels'
 
 export interface SeAssemblySetModalLine {
   name: string
@@ -15,6 +16,7 @@ export interface SeAssemblySetModalProps {
   notice?: string
   checkoutHref: string
   onKeepCustomizing: () => void
+  labels?: Required<SeAssemblySetLabels>
 }
 
 /**
@@ -39,6 +41,7 @@ export function SeAssemblySetModal({
   notice,
   checkoutHref,
   onKeepCustomizing,
+  labels = DEFAULT_SE_ASSEMBLY_SET_LABELS,
 }: SeAssemblySetModalProps) {
   if (!isOpen) {
     return null
@@ -54,8 +57,8 @@ export function SeAssemblySetModal({
         onClick={(event) => event.stopPropagation()}
       >
         <div className={styles.modal__header}>
-          <h2 id="se-assembly-set-modal-title">Added to cart</h2>
-          <button type="button" className={styles.modal__close} onClick={onKeepCustomizing} aria-label="Close">
+          <h2 id="se-assembly-set-modal-title">{labels.modalTitle}</h2>
+          <button type="button" className={styles.modal__close} onClick={onKeepCustomizing} aria-label={labels.close}>
             &times;
           </button>
         </div>
@@ -76,7 +79,7 @@ export function SeAssemblySetModal({
 
         {formattedTotal && (
           <p className={styles.modal__total}>
-            <span>Cart total</span>
+            <span>{labels.cartTotal}</span>
             <strong>{formattedTotal}</strong>
           </p>
         )}
@@ -85,10 +88,10 @@ export function SeAssemblySetModal({
 
         <div className={styles.modal__actions}>
           <button type="button" className={styles.modal__secondary} onClick={onKeepCustomizing}>
-            Keep customizing
+            {labels.keepCustomizing}
           </button>
           <a href={checkoutHref} className={styles.modal__primary}>
-            Checkout
+            {labels.checkout}
           </a>
         </div>
       </div>

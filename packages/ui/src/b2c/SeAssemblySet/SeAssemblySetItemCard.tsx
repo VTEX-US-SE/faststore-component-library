@@ -2,16 +2,24 @@ import { isInStock } from '@se-faststore/components'
 import type { AssemblyItem, QuantityChangeHandler } from '@se-faststore/components'
 import { SeAssemblySetStepper } from './SeAssemblySetStepper'
 import styles from './SeAssemblySet.module.scss'
+import { DEFAULT_SE_ASSEMBLY_SET_LABELS, fillLabel, type SeAssemblySetLabels } from './labels'
 
 export interface SeAssemblySetItemCardProps {
   item: AssemblyItem
   quantity: number
   groupRemaining: number
+  labels?: Required<SeAssemblySetLabels>
   onChange: QuantityChangeHandler
 }
 
 /** One child product of a group, with its own min/max-clamped stepper. */
-export function SeAssemblySetItemCard({ item, quantity, groupRemaining, onChange }: SeAssemblySetItemCardProps) {
+export function SeAssemblySetItemCard({
+  item,
+  quantity,
+  groupRemaining,
+  labels = DEFAULT_SE_ASSEMBLY_SET_LABELS,
+  onChange,
+}: SeAssemblySetItemCardProps) {
   const { product } = item
 
   if (!product) {
@@ -29,15 +37,15 @@ export function SeAssemblySetItemCard({ item, quantity, groupRemaining, onChange
       <p className={styles.itemCard__name}>{product.name}</p>
 
       {outOfStock ? (
-        <p className={styles.itemCard__outOfStock}>Out of Stock</p>
+        <p className={styles.itemCard__outOfStock}>{labels.outOfStock}</p>
       ) : (
         <SeAssemblySetStepper
           value={quantity}
           announce
           canDecrease={quantity > item.minQuantity}
           canIncrease={quantity < item.maxQuantity && groupRemaining > 0}
-          decreaseLabel={`Remove one ${product.name}`}
-          increaseLabel={`Add one ${product.name}`}
+          decreaseLabel={fillLabel(labels.removeOne, { name: product.name })}
+          increaseLabel={fillLabel(labels.addOne, { name: product.name })}
           onDecrease={() => onChange(item.skuId, quantity - 1)}
           onIncrease={() => onChange(item.skuId, quantity + 1)}
         />
