@@ -1,5 +1,16 @@
 # @vtex-us-se/components
 
+## 0.13.0
+
+### Minor Changes
+
+- e10b187: Add `SeAvailabilityBanner` (B2C): an `SeBanner` that shows a fallback image when none of a comma-separated list of SKUs is available, checked with one VTEX cart simulation through the `skuAvailability` operation. New `SE_AVAILABILITY_BANNER_QUERY` (resolvers), `useAvailabilityBanner` / `parseSkuList` / `noneAvailable` (components). Install with `se-components add SeAvailabilityBanner` and `se-components add-resolver skuAvailability`.
+
+### Patch Changes
+
+- Updated dependencies [e10b187]
+  - @se-faststore/resolvers@0.7.0
+
 ## 0.12.1
 
 ### Patch Changes
