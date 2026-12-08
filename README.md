@@ -302,8 +302,10 @@ pnpm lint && pnpm test
 
 - `.github/workflows/ci.yml` runs build, lint and test on every PR and on `main`; it must pass
   before merging.
-- Every publishable change carries a changeset (`pnpm changeset`). On push to `main`,
-  `.github/workflows/release.yml` versions and publishes to npm with **trusted publishing**
+- Every publishable change carries a changeset, **applied in the same PR**: `pnpm changeset`,
+  then `pnpm changeset version`, and commit the bumped `package.json`/`CHANGELOG.md` (CI fails a
+  PR that leaves a pending `.changeset/*.md`). On push to `main`,
+  `.github/workflows/release.yml` only publishes the versions not on npm yet, with **trusted publishing**
   (OIDC, no stored token, provenance attached). A new package must be published once by hand
   before its Trusted Publisher can be set up on npmjs.com, and renaming `release.yml` breaks
   publishing until those settings are updated.
