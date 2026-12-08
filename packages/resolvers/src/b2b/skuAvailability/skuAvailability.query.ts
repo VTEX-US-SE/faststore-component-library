@@ -59,3 +59,18 @@ export const SE_SKU_AVAILABILITY_QUERY = `
     }
   }
 `
+
+/**
+ * `SeAvailabilityBanner`'s own copy of the stock check: same `seSkuAvailability` field, under its
+ * own operation name. Both components are source-copied into the consumer's src/, and
+ * FastStore's codegen fails the whole build once two definitions of one operation name differ
+ * (e.g. after only one of them is re-copied on an upgrade) -- a distinct name avoids that.
+ */
+export const SE_AVAILABILITY_BANNER_QUERY = `
+  query SeAvailabilityBanner($items: [SeSkuAvailabilityInput!]!, $country: String!, $postalCode: String) {
+    seSkuAvailability(items: $items, country: $country, postalCode: $postalCode) {
+      id
+      availability
+    }
+  }
+`

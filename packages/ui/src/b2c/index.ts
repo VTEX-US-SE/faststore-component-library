@@ -1,5 +1,7 @@
 export { SeBanner } from './SeBanner/SeBanner'
 export type { SeBannerProps } from './SeBanner/SeBanner'
+export { SeAvailabilityBanner } from './SeAvailabilityBanner/SeAvailabilityBanner'
+export type { SeAvailabilityBannerProps } from './SeAvailabilityBanner/SeAvailabilityBanner'
 export { SeAssemblySet } from './SeAssemblySet/SeAssemblySet'
 export type { SeAssemblySetProps, SeAssemblySetLabels } from './SeAssemblySet/SeAssemblySet'
 export { SeMegaMenu } from './SeMegaMenu/SeMegaMenu'

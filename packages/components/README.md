@@ -22,6 +22,14 @@ B2B-only hooks (and their `@faststore/core` dependency) live behind
   calculation, shared context, HTML sanitization, responsive image `srcSet`). See
   [`@se-faststore/ui`](../ui/README.md#components) for the rendered component.
 
+- **`useAvailabilityBanner`** — `SeAvailabilityBanner`'s stock check: parses the comma-separated
+  `skuIds` (`parseSkuList`), runs one `seSkuAvailability` cart simulation at the session's
+  country/postal code, and returns `{ status, showFallback }`, where `showFallback` is true only
+  when none of the SKUs is available (`noneAvailable`). Fails open (`loading`/`error`/`idle` keep
+  the main image). Like `useAssemblySet`, only works once copied by
+  [`se-components add SeAvailabilityBanner`](../cli/README.md#add). See
+  [`@se-faststore/ui`](../ui/README.md#seavailabilitybanner).
+
 - **`useAssemblySet`** — orchestrates `SeAssemblySet`: reads the parent SKU's assembly option
   via [`@se-faststore/resolvers`](../resolvers/README.md), tracks the shopper's selection against
   each group's min/max gate, and composes the set into the cart. **This is never imported

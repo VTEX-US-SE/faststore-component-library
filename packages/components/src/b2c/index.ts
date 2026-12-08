@@ -1,4 +1,5 @@
 export * from './SeBanner'
+export * from './SeAvailabilityBanner'
 export * from './SeAssemblySet'
 export * from './SeMegaMenu'
 export * from './SeBannerCarousel'
