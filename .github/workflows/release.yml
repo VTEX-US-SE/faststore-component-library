@@ -9,7 +9,6 @@ concurrency: ${{ github.workflow }}-${{ github.ref }}
 jobs:
   release:
     runs-on: ubuntu-latest
-    if: "!contains(github.event.head_commit.message, '[skip ci]')"
     permissions:
       contents: write
       # npm trusted publishing (OIDC): npm exchanges this job's GitHub identity token for a
@@ -42,32 +41,34 @@ jobs:
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
+      # `changeset publish` tags each published version (annotated tags need an identity).
       - name: Configure git identity
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-      # Versions and publishes directly on push to main, in one step — no intermediate
-      # "Version Packages" PR (changesets/action's usual flow), because the VTEX-US-SE org
-      # disallows GitHub Actions from creating pull requests, org-wide. Trade-off: a version
-      # bump lands on main without a review step of its own; acceptable for this low-stakes
-      # internal library. If there are no pending changesets, this is a no-op.
-      - name: Version and publish
-        # No NODE_AUTH_TOKEN: publishing to npm (org @se-faststore) authenticates via OIDC, see
-        # `id-token: write` above. Provenance attestations are generated automatically.
+      # Publish only. Versions are bumped inside each feature PR (`pnpm changeset version` before
+      # merging, enforced by CI's "No pending changesets" step), so what lands on main is already
+      # versioned. This job never commits to main: the VTEX-US-SE org disallows GitHub Actions from
+      # creating PRs and the bot can't bypass main's branch protection, so the old "version here,
+      # then push the bump to main" flow published fine but failed its push (GH006) on every
+      # release and needed a manual sync PR afterwards.
+      - name: Refuse unversioned changesets
         run: |
-          pnpm version-packages
-
-          # `changeset version` is a no-op (prints "No unreleased changesets found") when
-          # .changeset/ has nothing but its own README.md — checking the actual working
-          # tree here (rather than globbing .changeset/*.md, which always matches that
-          # README) is what correctly detects "nothing pending" in that case.
-          if [ -z "$(git status --porcelain)" ]; then
-            echo "No pending changesets — nothing to version or publish."
-            exit 0
+          pending=$(ls .changeset/*.md 2>/dev/null | grep -v '/README.md$' || true)
+          if [ -n "$pending" ]; then
+            echo "::error::Unapplied changesets on main (nothing was published):"
+            echo "$pending"
+            echo "Open a PR that runs \`pnpm changeset version\` and commits the result; merging it publishes."
+            exit 1
           fi
 
-          git add -A
-          git commit -m "chore: version packages [skip ci]"
+      # `changeset publish` publishes every package whose package.json version isn't on npm yet
+      # (a no-op when nothing changed) and creates a git tag per published version. Tags aren't
+      # covered by main's branch protection, so pushing them works.
+      # No NODE_AUTH_TOKEN: publishing to npm (org @se-faststore) authenticates via OIDC, see
+      # `id-token: write` above. Provenance attestations are generated automatically.
+      - name: Publish
+        run: |
           pnpm release
-          git push --follow-tags
+          git push origin --tags

@@ -25,6 +25,18 @@ jobs:
           node-version: 20
           cache: pnpm
 
+      # Versions are bumped in the feature PR itself (Release only publishes, it can't push to
+      # main). A changeset file still in .changeset/ means `pnpm changeset version` wasn't run.
+      - name: No pending changesets
+        if: github.event_name == 'pull_request'
+        run: |
+          pending=$(ls .changeset/*.md 2>/dev/null | grep -v '/README.md$' || true)
+          if [ -n "$pending" ]; then
+            echo "::error::Run \`pnpm changeset version\` and commit the result before merging. Pending:"
+            echo "$pending"
+            exit 1
+          fi
+
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 

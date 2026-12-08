@@ -175,8 +175,19 @@ Not optional, not a follow-up — component and docs land together:
 ## Step 6 — Changeset and PR
 
 ```bash
-pnpm changeset
+pnpm changeset          # pick packages and semver level
+pnpm changeset version  # apply it here, in this PR: bumps package.json + CHANGELOG, deletes the .md
 ```
+
+Commit both. **The version bump happens in the feature PR, not after merge**: the Release
+workflow only publishes whatever version is in `package.json` and isn't on npm yet. CI's
+`No pending changesets` step fails a PR that still has a `.changeset/*.md` file (you ran
+`pnpm changeset` but not `pnpm changeset version`).
+
+Run `changeset version` as the **last** commit before merging, in a commit of its own. If another
+PR that also bumped a package merges first, `package.json`/`CHANGELOG.md` will conflict: drop your
+version commit (`git reset --hard HEAD~1` if it's the tip, or revert it), rebase on `main`, and run
+`pnpm changeset version` again — don't hand-merge version numbers.
 
 Pick the semver level per package honestly: a CLI behavior change that's backward-compatible
 (new scaffolding capability) is `minor`, not `patch`; a pure bugfix is `patch`. Don't force
@@ -193,17 +204,20 @@ Always a branch + PR, never a direct push to `main` (standing preference — see
 for `build-lint-test` to go green. Remember `build-lint-test` proves the **library** builds; it
 does not run Step 4's harness — that's still on you before opening the PR.
 
-## After merge: expect a sync PR
+## After merge: check the Release
 
-The Release workflow will publish successfully but fail to push its own version-bump commit
-back to `main` (branch protection; the bot has no bypass, only repo Admins do — a known,
-accepted gap, not something to "fix" by pushing around branch protection). After every merge
-that carries a changeset:
+Merging to `main` runs `.github/workflows/release.yml`, which **only publishes** (`changeset
+publish` + `git push origin --tags`) and never commits to `main` — so there is no sync PR anymore.
+(It used to version on `main` and push the bump back, which failed every time on branch protection
+— the org forbids Actions from opening PRs and the bot has no bypass — and needed a manual
+`chore: version packages` PR after each release, `#3` … `#58`. Don't go back to that, and don't
+"fix" it by pushing around branch protection.)
 
-1. Check `gh run list --branch main` for a failed `Release` run
-2. If failed, confirm what actually published (`gh run view <id> --log | grep "success packages published"`)
-3. Branch off `main`, run `pnpm changeset version`, confirm the resulting versions match what
-   published, commit, PR — same pattern as `#3`, `#6`, `#8`, `#10`, `#12`, `#15`.
+After a merge that bumped versions:
 
-This is expected, recurring, and fine — it is not a sign something went wrong with the feature
-PR itself.
+1. `gh run list --branch main --workflow Release` — it should be green.
+2. `gh run view <id> --log | grep "packages published"` lists what went out; npm can take a few
+   minutes to serve a new version (`npm view @se-faststore/<pkg>@<version>` 404s until then).
+3. If it fails at `Refuse unversioned changesets`, a changeset reached `main` without
+   `pnpm changeset version` (CI's check was skipped or bypassed): nothing was published — open a
+   PR that runs `pnpm changeset version`, and merging it publishes.
