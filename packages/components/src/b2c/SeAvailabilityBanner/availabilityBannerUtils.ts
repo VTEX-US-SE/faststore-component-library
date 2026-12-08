@@ -7,7 +7,9 @@ export const AVAILABLE = 'available'
  */
 export function parseSkuList(value: string | undefined | null): string[] {
   if (!value) return []
-  return [...new Set(value.split(',').map((id) => id.trim()).filter(Boolean))]
+  // Array.from, not `[...new Set()]`: FastStore type-checks with an ES5 target, where spreading
+  // a Set fails the production build (TS2802) even though `faststore dev` runs fine.
+  return Array.from(new Set(value.split(',').map((id) => id.trim()).filter(Boolean)))
 }
 
 export type SkuAvailabilityResult = { id: string; availability?: string | null }

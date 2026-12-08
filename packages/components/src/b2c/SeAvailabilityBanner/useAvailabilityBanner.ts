@@ -37,8 +37,10 @@ export interface UseAvailabilityBannerOptions {
  * the shopper's session country/postal code, and reports `showFallback` only when NONE of them
  * is available.
  *
- * Fails open: while loading, with no SKUs, or when the simulation errors, `showFallback` is
- * false, so a transient checkout error never hides a campaign.
+ * `pending` is true while the simulation hasn't answered yet (and during SSR), so a banner can
+ * hold its image back instead of flashing the main one and then swapping to the fallback.
+ * Fails open: with no SKUs, or when the simulation errors, `showFallback` is false and
+ * `pending` is false, so a transient checkout error never hides a campaign.
  */
 export function useAvailabilityBanner({ skuIds, sellerId = '1' }: UseAvailabilityBannerOptions) {
   const session = useSession_unstable() as { country?: string; postalCode?: string | null }
@@ -72,5 +74,10 @@ export function useAvailabilityBanner({ skuIds, sellerId = '1' }: UseAvailabilit
     return noneAvailable(ids, results) ? 'unavailable' : 'available'
   }, [skip, error, data, ids])
 
-  return { status, showFallback: status === 'unavailable', skuIds: ids }
+  return {
+    status,
+    pending: status === 'loading',
+    showFallback: status === 'unavailable',
+    skuIds: ids,
+  }
 }
