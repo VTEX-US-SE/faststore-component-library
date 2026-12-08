@@ -8,7 +8,8 @@ architecture; this file covers the setup flow and known failure modes.
 ## 1. Prerequisites
 
 - A VTEX account with a product catalog
-- Node 18+, Yarn (the official `vtex-sites/starter.store` template uses Yarn)
+- The Node version your `@faststore/core` requires (`>=20.9.0` for 4.11), Yarn (the official
+  `vtex-sites/starter.store` template uses Yarn)
 
 ## 2. Create the project
 
