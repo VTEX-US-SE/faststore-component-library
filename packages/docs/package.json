@@ -1,6 +1,6 @@
 {
   "name": "@se-faststore/docs",
-  "version": "0.0.20",
+  "version": "0.0.21",
   "private": true,
   "description": "Storybook — living documentation of the components that exist in @se-faststore/components and @se-faststore/ui.",
   "scripts": {
