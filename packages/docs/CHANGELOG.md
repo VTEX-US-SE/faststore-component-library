@@ -1,5 +1,13 @@
 # @vtex-us-se/docs
 
+## 0.0.20
+
+### Patch Changes
+
+- Updated dependencies [e10b187]
+  - @se-faststore/components@0.13.0
+  - @se-faststore/ui@0.14.0
+
 ## 0.0.19
 
 ### Patch Changes
