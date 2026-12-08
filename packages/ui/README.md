@@ -86,8 +86,9 @@ never pulls in B2B-only dependencies (`@faststore/core`, in particular) just by 
   comma-separated list of SKU ids (`"123, 456"`). It runs one VTEX **cart simulation** for all of
   them at the shopper's session country/postal code (nothing is added to a cart; `sellerId`
   defaults to `"1"`) and shows the fallback only when **none** of the SKUs is `available`.
-  Renders the main image while the check runs (and if it fails), so a checkout hiccup never
-  hides a campaign. Every other prop/CMS field is `SeBanner`'s. **Must be added with
+  Holds the image back while the check runs (text, CTA and the banner's size render right
+  away), so the main image never flashes before the fallback; if the check fails it shows the
+  main image, so a checkout hiccup never hides a campaign. Every other prop/CMS field is `SeBanner`'s. **Must be added with
   `se-components add SeAvailabilityBanner`** (its stock query has to be inlined into your `src/`;
   `SeBanner`'s source is copied next to it as a companion), plus
   `se-components add-resolver skuAvailability` for the `seSkuAvailability` resolver. The wrapper

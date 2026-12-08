@@ -24,9 +24,10 @@ B2B-only hooks (and their `@faststore/core` dependency) live behind
 
 - **`useAvailabilityBanner`** — `SeAvailabilityBanner`'s stock check: parses the comma-separated
   `skuIds` (`parseSkuList`), runs one `seSkuAvailability` cart simulation at the session's
-  country/postal code, and returns `{ status, showFallback }`, where `showFallback` is true only
-  when none of the SKUs is available (`noneAvailable`). Fails open (`loading`/`error`/`idle` keep
-  the main image). Like `useAssemblySet`, only works once copied by
+  country/postal code, and returns `{ status, pending, showFallback }`: `showFallback` is true
+  only when none of the SKUs is available (`noneAvailable`), and `pending` while the simulation
+  hasn't answered (so the banner can hold its image). Fails open (`error`/`idle` keep the main
+  image). Like `useAssemblySet`, only works once copied by
   [`se-components add SeAvailabilityBanner`](../cli/README.md#add). See
   [`@se-faststore/ui`](../ui/README.md#seavailabilitybanner).
 

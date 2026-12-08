@@ -1,5 +1,6 @@
 import { useAvailabilityBanner } from '@se-faststore/components'
 import { SeBanner, type SeBannerProps } from '../SeBanner/SeBanner'
+import styles from './SeAvailabilityBanner.module.scss'
 
 export type SeAvailabilityBannerProps = SeBannerProps & {
   /** Comma-separated SKU ids to check (`"123, 456"`). The fallback shows only if NONE is available. */
@@ -20,8 +21,9 @@ export type SeAvailabilityBannerProps = SeBannerProps & {
  * shopper's location and, when none of them is available, renders `fallbackImage` (and
  * `fallbackMobileImage`) instead. Everything else (text, CTA, layout) is plain `SeBanner`.
  *
- * Renders the main image until the check answers -- and keeps it if the check fails -- so it
- * never hides a campaign because of a transient error.
+ * Shows no image until the check answers (text, CTA and layout render right away), so the
+ * shopper never sees the main image flash before the fallback. If the check fails, it shows
+ * the main image, so a transient error never hides a campaign.
  */
 export function SeAvailabilityBanner({
   skuIds,
@@ -36,7 +38,11 @@ export function SeAvailabilityBanner({
   const useFallback = showFallback && Boolean(fallbackImage?.src)
 
   return (
-    <div data-se-availability-banner={status} data-se-availability-banner-fallback={useFallback || undefined}>
+    <div
+      className={styles.availabilityBanner}
+      data-se-availability-banner={status}
+      data-se-availability-banner-fallback={useFallback || undefined}
+    >
       <SeBanner
         {...bannerProps}
         image={useFallback ? (fallbackImage as SeBannerProps['image']) : image}

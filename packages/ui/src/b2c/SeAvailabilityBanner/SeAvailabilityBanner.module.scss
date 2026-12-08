@@ -1,0 +1,18 @@
+@layer components {
+  .availabilityBanner {
+    // While the cart simulation hasn't answered, hold the image back instead of showing the
+    // main one and then swapping to the fallback. Covers SeBanner's three ways of drawing it:
+    // an <img> next to the text, an image-only <img>, and the full-width background-image
+    // (set inline on the hero, hence !important). The text and CTA stay, and so does the
+    // layout: the <img> keeps its box (visibility, not display), so nothing jumps on swap.
+    &[data-se-availability-banner='loading'] {
+      img {
+        visibility: hidden;
+      }
+
+      [data-fs-hero] {
+        background-image: none !important;
+      }
+    }
+  }
+}

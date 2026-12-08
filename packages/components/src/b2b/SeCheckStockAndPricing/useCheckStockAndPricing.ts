@@ -157,7 +157,7 @@ export function useCheckStockAndPricing({ lowStockThreshold = 50 }: { lowStockTh
         }
         return next
       })
-      if (added.size > 0) void checkAvailability([...added.values()])
+      if (added.size > 0) void checkAvailability(Array.from(added.values()))
     },
     [checkAvailability, rowsRef],
   )
