@@ -185,7 +185,11 @@ policy applies; `availabilityUrl` switches to the kit's custom `/_v/availability
 in the same shape. `availableQuantity` comes from `purchaseConditions.itemPurchaseConditions[].stockBalance`
 when present (it isn't in Checkout's published schema) and is `null` otherwise, with `availability`
 (`available`, `withoutStock`, …) still set. Also exports `SE_SKU_SEARCH_QUERY` (FastStore's `search`
-plus `seSkus`). `createSkuAvailabilityResolver({ storeId, environment?, salesChannel?, availabilityUrl? })`,
+plus `seSkus`), and `SE_AVAILABILITY_BANNER_QUERY` — the B2C
+[`SeAvailabilityBanner`](../ui/README.md#seavailabilitybanner)'s own copy of the stock check, under
+its own operation name (`SeAvailabilityBanner`) so it can coexist with `SeCheckStockAndPricing`'s
+`SeSkuAvailability` in one project. Nothing in the resolver is B2B-only: a B2C store installs it the
+same way (`se-components add-resolver skuAvailability`). `createSkuAvailabilityResolver({ storeId, environment?, salesChannel?, availabilityUrl? })`,
 `resolverShape: "field"`, `thirdParty`.
 
 #### `purchaseLists`

@@ -390,15 +390,37 @@ const FIXTURE_QUERY_DATA = {
   },
 }
 
-// `query`/`variables` are unused (this mock ignores what's asked and always returns the same
-// fixture), but kept in the signature since it must match the real hook's.
+// SeAvailabilityBanner: SKU ids starting with "oos" are out of stock, any other id is available.
+// Cached per variables so the returned object keeps its identity across renders (see above).
+const availabilityBannerCache = new Map<string, unknown>()
+
+function mockAvailabilityBanner(variables: unknown) {
+  const key = JSON.stringify(variables)
+  if (!availabilityBannerCache.has(key)) {
+    const items = (variables as { items?: Array<{ id: string }> })?.items ?? []
+    availabilityBannerCache.set(key, {
+      seSkuAvailability: items.map(({ id }) => ({
+        id,
+        availability: id.toLowerCase().startsWith('oos') ? 'withoutStock' : 'available',
+      })),
+    })
+  }
+  return availabilityBannerCache.get(key)
+}
+
+// Answers SeAvailabilityBanner's stock check from its variables; any other query gets the
+// SeAssemblySet fixture regardless of what's asked.
 export function useQuery_unstable<TData = unknown, TVariables = unknown>(
-  _query: unknown,
-  _variables: TVariables,
+  query: unknown,
+  variables: TVariables,
   options?: { doNotRun?: boolean },
 ) {
   if (options?.doNotRun) {
     return { data: undefined, isLoading: false, isValidating: false, error: undefined }
+  }
+
+  if (String(query).includes('query SeAvailabilityBanner')) {
+    return { data: mockAvailabilityBanner(variables) as TData, isLoading: false, isValidating: false, error: undefined }
   }
 
   return {

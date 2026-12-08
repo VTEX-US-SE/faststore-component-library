@@ -81,6 +81,20 @@ never pulls in B2B-only dependencies (`@faststore/core`, in particular) just by 
   [`SeBanner.schema.jsonc`](src/b2c/SeBanner/SeBanner.schema.jsonc).
   No GraphQL — safe to `import` directly, or add via the CLI.
 
+- **`SeAvailabilityBanner`** <a id="seavailabilitybanner"></a> — `SeBanner` plus a stock check:
+  takes the main `image`, a `fallbackImage` (optional `fallbackMobileImage`) and `skuIds`, a
+  comma-separated list of SKU ids (`"123, 456"`). It runs one VTEX **cart simulation** for all of
+  them at the shopper's session country/postal code (nothing is added to a cart; `sellerId`
+  defaults to `"1"`) and shows the fallback only when **none** of the SKUs is `available`.
+  Renders the main image while the check runs (and if it fails), so a checkout hiccup never
+  hides a campaign. Every other prop/CMS field is `SeBanner`'s. **Must be added with
+  `se-components add SeAvailabilityBanner`** (its stock query has to be inlined into your `src/`;
+  `SeBanner`'s source is copied next to it as a companion), plus
+  `se-components add-resolver skuAvailability` for the `seSkuAvailability` resolver. The wrapper
+  exposes `data-se-availability-banner="idle|loading|available|unavailable|error"` for QA. See
+  [`SeAvailabilityBanner.tsx`](src/b2c/SeAvailabilityBanner/SeAvailabilityBanner.tsx) and
+  [`SeAvailabilityBanner.schema.jsonc`](src/b2c/SeAvailabilityBanner/SeAvailabilityBanner.schema.jsonc).
+
 - **`SeAssemblySet`** <a id="seassemblyset"></a> — customisable set builder ("build your own
   kit") for a parent SKU with a VTEX assembly option (catalog attachment). Ported from
   `poc-arbonne-clone`'s `AssemblySet`. Takes a `skuId` prop rather than a router query param, so

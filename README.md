@@ -171,7 +171,11 @@ plain npm import can never work for those.
   `columns` / `variant: "caption-below"`, now themed only through standard `--fs-*` tokens.
   `@se-faststore/components` pins `sanitize-html` below 2.17.2 so `next build` works (see
   Troubleshooting in [`IMPLEMENTATION.md`](IMPLEMENTATION.md)).
-- Every component except `SeAssemblySet`, `SeProductListing`, `SeRequestToBuy`, the six
+- **B2C**: `SeAvailabilityBanner`, an `SeBanner` that swaps to a fallback image when none of a
+  CMS-entered list of SKUs is available, checked with one cart simulation through the existing
+  `skuAvailability` operation (new `SE_AVAILABILITY_BANNER_QUERY`, its own operation name).
+  Source-copy, with `SeBanner` copied alongside as a companion.
+- Every component except `SeAssemblySet`, `SeAvailabilityBanner`, `SeProductListing`, `SeRequestToBuy`, the six
   wave-2 B2B components and `SeAddToPurchaseList` is installable today as a plain import from `@se-faststore/ui` (B2C) or
   `@se-faststore/ui/b2b` (B2B) from npm. Those need `se-components add`'s source copy, plus
   `add-resolver` for the ones with their own GraphQL — see above and each package README.

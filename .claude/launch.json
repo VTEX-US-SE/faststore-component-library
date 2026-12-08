@@ -4,7 +4,7 @@
     {
       "name": "storybook",
       "runtimeExecutable": "npx",
-      "runtimeArgs": ["--yes", "pnpm@9.12.3", "--filter", "@vtex-us-se/docs", "dev"],
+      "runtimeArgs": ["--yes", "pnpm@9.12.3", "--filter", "@se-faststore/docs", "dev"],
       "port": 6006
     }
   ]
